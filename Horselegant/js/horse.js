@@ -105,10 +105,10 @@ window.Horse = (function () {
     }
 
     // ------------------------------------------------------------- walking
-    // The calm walk from the Horselegant videos, with its measured numbers: 1.75 s for a stride, near hind, near fore, far hind, far fore,
-    // a hind hoof 43 % of the stride in the air, a fore hoof 35 %. Each hoof has a spot on the ground and keeps it until its turn comes; then it
+    // A slow walk with short steps: 1.85 s for a stride, near hind, near fore, far hind, far fore, as in the Horselegant videos,
+    // a hind hoof 43 % of the stride in the air, a fore hoof 35 %. The legs stay under him: none reaches far behind or far ahead. Each hoof has a spot on the ground and keeps it until its turn comes; then it
     // steps to where he will need it. When he stops, the last steps bring all four back under him.
-    var TURN = [0, 0.5, 0.33, 0.83], AIR = [0.43, 0.43, 0.35, 0.35], CALM = 1.75, STROLL = 146, NEAR = 9, ROOM = [-9, -9, 11, 11]; // TURN: when each hoof leaves the ground, ROOM: fore and hind hooves keep out of each other's way
+    var TURN = [0, 0.5, 0.33, 0.83], AIR = [0.43, 0.43, 0.35, 0.35], CALM = 1.85, STROLL = 70, NEAR = 9, ROOM = [8, 0, 0, -10]; // TURN: when each hoof leaves the ground, ROOM: the outer two step a little further in
     function Mover() {
         this.at = 0; this.v = 0; this.clock = 0; this.phase = 0; this.fast = 0; this.sway = 0; this.hold = false; this.leap = { high: 0, u: 0, air: 0 };
         this.hooves = HOME.map(function (x) { return { on: x, x: x, h: 0, a: 0, t: -1 }; }); // on: its spot on the ground, x: where it is under him
@@ -118,7 +118,7 @@ window.Horse = (function () {
         var run = step / dt > (this.fast > 0 ? 0.46 : 0.6) || this.leap.high > 0; this.fast = clamp(this.fast + (run ? dt : -dt) / 0.26, 0, 1);
         if (!this.hold) this.phase += step / STRIDE;
         this.v += (clamp(step / dt, -0.2, 0.62) * H - this.v) * (1 - Math.exp(-dt * 14)); step *= H; this.at += step;
-        var me = this, v = this.v, end = this.at + left * H, moving = v > 4 || left > 0, T = Math.max(0.5, CALM * Math.pow(Math.min(1, STROLL / Math.max(v, 1)), 0.65));
+        var me = this, v = this.v, end = this.at + left * H, moving = v > 4 || left > 0, T = Math.max(0.5, CALM * Math.pow(Math.min(1, STROLL / Math.max(v, 1)), 0.85));
         var away = this.hooves.some(function (f, n) { return f.t >= 0 || Math.abs(f.on - me.at - HOME[n]) > NEAR; });
         this.sway += ((moving ? clamp(v / STROLL, 0, 1) : 0) - this.sway) * (1 - Math.exp(-dt * 3.2));
         if (moving && !this.clock) this.clock = TURN[3] - 0.001; // from a stand a foreleg goes first
@@ -130,12 +130,12 @@ window.Horse = (function () {
             if (f.t >= 0) {
                 var take = AIR[n] * T * quick, u = f.t = Math.min(1, f.t + dt / take), soon = !f.near && (1 - u) * take < 0.06 && (f.near = true) && me.touch.push(n), aim = Math.min(home + ROOM[n] * me.sway + v * (1 - u) * take + v * T * (1 - AIR[n]) / 2, end + HOME[n]);
                 f.to = u < 0.08 ? aim : f.to + (aim - f.to) * (1 - Math.exp(-dt * 16));
-                var far = Math.abs(f.to - f.on), big = clamp(far / 215, 0.3, 1), fold = Math.max(f.tip, (n > 1 ? 60 : 32) * big), w = u * u * u * (10 - 15 * u + 6 * u * u) * 0.45 + u * u * (3 - 2 * u) * 0.55; // leaves and lands at rest
+                var far = Math.abs(f.to - f.on), big = clamp(far / 215, 0.3, 1), fold = Math.max(f.tip, (n > 1 ? 42 : 24) * big), w = u * u * u * (10 - 15 * u + 6 * u * u) * 0.45 + u * u * (3 - 2 * u) * 0.55; // leaves and lands at rest
                 f.a = u < 0.26 ? mix(f.tip, fold, Math.sin(u / 0.26 * Math.PI / 2)) : u < 0.88 ? mix(fold, -6 * big, ss(0.24, 0.88, u)) : mix(-6 * big, 0, ss(0.88, 1, u));
-                f.h = (n > 1 ? 21 : 13) * big * Math.pow(Math.sin(Math.PI * Math.pow(u, 0.66)), 1.15) * (1 - 0.25 * u);
+                f.h = (n > 1 ? 17 : 12) * big * Math.pow(Math.sin(Math.PI * Math.pow(u, 0.66)), 1.15) * (1 - 0.25 * u);
                 f.x = mix(f.on, f.to, w) - me.at + roll(f.a); if (u >= 1) { f.t = -1; f.on = f.to; f.h = 0; f.a = 0; f.x = f.on - me.at; }
             } else { // on the ground: flat, and at the end the heel comes up while the toe stays
-                var part = ((beat % 1) + 1) % 1, late = clamp(((part - AIR[n]) / (1 - AIR[n]) - 0.8) / 0.2, 0, 1); f.a = (n > 1 ? 44 : 28) * Math.pow(late, 1.7) * clamp(back / 60, 0, 1); f.x = f.on - me.at + roll(f.a); f.h = 0;
+                var part = ((beat % 1) + 1) % 1, late = clamp(((part - AIR[n]) / (1 - AIR[n]) - 0.8) / 0.2, 0, 1); f.a = (n > 1 ? 26 : 18) * Math.pow(late, 1.7) * clamp(back / 60, 0, 1); f.x = f.on - me.at + roll(f.a); f.h = 0;
             }
         });
     };
@@ -147,10 +147,10 @@ window.Horse = (function () {
     Mover.prototype.moving = function () { return this.sway > 0.03 || this.fast > 0; };
     Mover.prototype.pose = function () {
         // croup, withers and head go down and up twice in a stride, each at its own moment (0 = the near hind hoof lands)
-        var c = this.clock - AIR[0], w = this.sway, dip = function (at) { return Math.cos(2 * TAU * (c - at)); }, croup = 6.6 * dip(0.055), withers = 3.4 * dip(0.34), p = {
+        var c = this.clock - AIR[0], w = this.sway * 0.5, dip = function (at) { return Math.cos(2 * TAU * (c - at)); }, croup = 6.6 * dip(0.055), withers = 3.4 * dip(0.34), p = {
             side: 0, rise: -w * (3 + croup * 0.37 + withers * 0.63), pitch: w * (withers - croup) / 155 / rad, bow: w * (3 + 2.2 * dip(0.075)), nod: w * (0.15 + 0.62 * dip(0.1)), turn: 0, shift: -w * 5 * Math.cos(TAU * (c - 0.57)),
             tail: w * (6 * Math.sin(TAU * (c + 0.05)) + 1.6 * dip(0.2)), tip: w * (11 * Math.sin(TAU * (c - 0.1)) + 2 * dip(0.32)), mane: w * 3.4 * dip(0.22), earL: w * 2 * dip(0.12), earR: w * 1.6 * dip(0.16),
-            feet: this.hooves.map(function (f, n) { return { x: f.x, y: SOLE[n] - lowest(f.a) - f.h, a: f.a, firm: f.t < 0 ? 1 : 1 - ss(0, 0.2, f.t) + ss(0.84, 1, f.t), stiff: n < 2 ? 0.68 : 0 }; }) // firm: carries weight, stiff: how much less a hind leg bends at the hock
+            feet: this.hooves.map(function (f, n) { return { x: f.x, y: SOLE[n] - lowest(f.a) - f.h, a: f.a, firm: f.t < 0 ? 1 : 1 - ss(0, 0.2, f.t) + ss(0.84, 1, f.t), stiff: n < 2 ? 0.72 : 0.3 }; }) // firm: carries weight, stiff: how much less a hind leg bends at the hock
         };
         var m = ss(0, 1, this.fast); if (!m) return p; var q = canter(this.phase, this.leap.high, this.leap.u, this.leap.air); if (m === 1) return q;
         for (var k in q) if (k !== 'feet') p[k] = mix(p[k], q[k], m);

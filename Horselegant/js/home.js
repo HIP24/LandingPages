@@ -230,7 +230,7 @@
         if (small && !H.gone && !inTour && H.x > VW + hh * 0.6) H.gone = true;
         if (small && H.gone) { if (inTour) { H.gone = false; H.enter = 0; H.x = -H.h * 0.5; } else if (id !== 'get') H.enter = (VW * 0.5 + H.h * 0.5) / H.h; }
         // Scrolling is a walk through the day: he takes real steps, at his own pace, and the meadow goes by under him.
-        var step = 0; if (!calm) { H.left = Math.min(H.left + Math.abs(spot - lastSpot) * 0.36, Math.max(H.left, 0.22)); if (H.gone && id === 'get' && H.enter > 0) H.left = Math.max(H.left, H.enter); step = Horse.pace(H, dt, H.enter > 0.1 ? 0.3 : 0.167, 0.24); } lastSpot = spot;
+        var step = 0; if (!calm) { H.left = Math.min(H.left + Math.abs(spot - lastSpot) * 0.36, Math.max(H.left, 0.17)); if (H.gone && id === 'get' && H.enter > 0) H.left = Math.max(H.left, H.enter); step = Horse.pace(H, dt, H.enter > 0.1 ? 0.19 : 0.08, 0.12); } lastSpot = spot;
         if (H.gone && id === 'get') H.enter = calm ? 0 : Math.max(0, H.enter - step); var X = H.x; if (H.gone) { H.x -= H.enter * H.h; }
         W.run += H.gone ? 0 : step * H.h - (H.x - wasX);
 
