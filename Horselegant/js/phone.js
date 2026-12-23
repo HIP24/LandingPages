@@ -33,7 +33,7 @@
     // ---------------------------------------------------------------- the stable
     var horses = [
         { id: 'me', name: 'Biscuit', sex: 'gelding', breed: 'Warmblood', coat: 'Chestnut', born: -1610, tall: 160, kg: [496, 503, 509, 512, 517, 520] },
-        { id: 'bella', name: 'Bella', sex: 'mare', breed: 'Friesian', coat: 'Black', born: -3420, tall: 160, kg: [548, 553, 561, 570, 582, 593] },
+        { id: 'bella', name: 'Bella', sex: 'mare', breed: 'Arabian', coat: 'Grey', born: -3420, tall: 152, kg: [438, 442, 449, 458, 469, 479] },
         { id: 'thunder', name: 'Thunder', sex: 'stallion', breed: 'Thoroughbred', coat: 'Bay', born: -4210, tall: 165, kg: [535, 540, 546, 550, 555, 558] }
     ];
     var FOOD = { hay: 'food_hay', oats: 'food_oats', alfalfa: 'food_alfalfa', grain: 'food_grain', supplements: 'food_supplements', treats: 'food_treats' };
@@ -61,8 +61,8 @@
     });
 
     function horseOf(id) { return horses.filter(function (h) { return h.id === id; })[0]; }
-    function face(id) { return id === 'me' ? hook.portrait('s') : 'img/photo/' + id + '_s.webp'; }
-    function photo(id) { return id === 'me' ? hook.portrait('l') : 'img/photo/' + id + '.webp'; }
+    function face(id) { return id === 'me' ? hook.portrait('s') : 'img/herd/' + id + '_s.webp'; }
+    function photo(id) { return id === 'me' ? hook.portrait('l') : 'img/herd/' + id + '.webp'; }
     function occurs(p, n) {
         var k = n - p.on; if (k < 0) return false; if (!p.every) return k === 0;
         if (p.every[0] !== 'm') return k % +p.every === 0;
@@ -203,7 +203,7 @@
         },
         story: function (p) {
             var list = dueOn(0, p.id), meals = feeds.filter(function (f) { return f.horse === p.id; });
-            return '<div class="story" style="--pic:url(' + photo(p.id) + ');--at:' + (p.id === 'me' ? '62%' : '3%') + '"><i class="run"><i></i></i><div class="storyhead"><img src="' + face(p.id) + '" alt=""><b>' + safe(horseOf(p.id).name) + '</b><button type="button" data-do="back" aria-label="' + T('close_btn') + '">' + svg('close') + '</button></div><div class="storylist"><div class="cap">' + T('today') + '</div>' + (list.length ? list.map(function (q) { return '<div>' + ic(q.cat) + '<b>' + T(CAT[q.cat]) + '</b><span>' + hour(q.at) + '</span></div>'; }).join('') : '<div>' + ic('food') + '<b>' + T(FOOD[meals[0].type]) + '</b><span>' + hour(meals[0].at) + '</span></div>') + '</div></div>';
+            return '<div class="story" style="--pic:url(' + photo(p.id) + ');--at:' + '62%' + '"><i class="run"><i></i></i><div class="storyhead"><img src="' + face(p.id) + '" alt=""><b>' + safe(horseOf(p.id).name) + '</b><button type="button" data-do="back" aria-label="' + T('close_btn') + '">' + svg('close') + '</button></div><div class="storylist"><div class="cap">' + T('today') + '</div>' + (list.length ? list.map(function (q) { return '<div>' + ic(q.cat) + '<b>' + T(CAT[q.cat]) + '</b><span>' + hour(q.at) + '</span></div>'; }).join('') : '<div>' + ic('food') + '<b>' + T(FOOD[meals[0].type]) + '</b><span>' + hour(meals[0].at) + '</span></div>') + '</div></div>';
         }
     };
     var SHEET = {
