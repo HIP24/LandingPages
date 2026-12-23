@@ -338,10 +338,12 @@
     });
 
     // ------------------------------------------------------------- the pictures
-    var shots = $('.shots'), grab = null;
-    shots.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse') { grab = [e.clientX, shots.scrollLeft]; shots.classList.add('held'); shots.setPointerCapture(e.pointerId); } });
-    shots.addEventListener('pointermove', function (e) { if (grab) shots.scrollLeft = grab[1] - (e.clientX - grab[0]); });
-    ['pointerup', 'pointercancel'].forEach(function (n) { shots.addEventListener(n, function () { grab = null; shots.classList.remove('held'); }); });
+    $$('.shots').forEach(function (shots) {
+        var grab = null;
+        shots.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse') { grab = [e.clientX, shots.scrollLeft]; shots.classList.add('held'); shots.setPointerCapture(e.pointerId); } });
+        shots.addEventListener('pointermove', function (e) { if (grab) shots.scrollLeft = grab[1] - (e.clientX - grab[0]); });
+        ['pointerup', 'pointercancel'].forEach(function (n) { shots.addEventListener(n, function () { grab = null; shots.classList.remove('held'); }); });
+    });
 
     // ------------------------------------------------------------- the store
     var ua = navigator.userAgent, apple = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
