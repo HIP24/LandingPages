@@ -213,7 +213,8 @@
     function hm(m) { m = ((Math.round(m) % 1440) + 1440) % 1440; return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + m % 60).slice(-2); }
     function times(el) {
         var court = $('.court', el), range = $('.sun-slider', el), clock = $('.sky-clock', el), nowB = $('.to-now', el), rows = $('.tablet ol', el), foot = $('.tablet small', el), next = $('.next-prayer', el);
-        var city = { name: 'Makkah', cc: 'SA', lat: 21.43, lng: 39.83, zone: 'Asia/Riyadh' }, all = null, T = null, tomorrow = null, m = 720, live = true, sweep = null, seen = false, frame = 0;
+        var city = { name: 'Makkah', cc: 'SA', lat: 21.43, lng: 39.83, zone: 'Asia/Riyadh' }, all = null, T = null, tomorrow = null, m = 720, live = true, sweep = null, seen = false, frame = 0, telling = 0, told = '';
+        if (Now.city) city = Now.city;
         var countries; try { countries = new Intl.DisplayNames(['en'], { type: 'region' }); } catch (e) { countries = { of: function (c) { return c; } }; }
         NAMES.forEach(function (n) { var li = make('li'); li.dataset.p = n; li.appendChild(make('span', '', LABEL[n])); li.appendChild(make('b', '', '–')); rows.appendChild(li); });
 
@@ -254,6 +255,14 @@
             next.textContent = (then ? LABEL[then] : 'Fajr') + ' in ' + (h ? h + ' h ' : '') + mi + ' min';
             clock.textContent = hm(Math.floor(m)); range.value = Math.round(m); range.setAttribute('aria-valuetext', hm(Math.floor(m)));
             nowB.hidden = live; birds.day = day;
+            clearTimeout(telling); telling = setTimeout(tell, 220);
+        }
+        // The app's pictures further down show the app at the hour picked here,
+        // or in the city picked here; at the visitor's own hour they follow the page.
+        function tell() {
+            if (sweep || !T || (live && !Now.city && !all)) return;
+            var at = live && city === Now.city ? null : Now.moment(T, m);
+            if (at !== told) { told = at; if (at || seen) window.AppPictures.at(at); }
         }
         function go(from, to, ms) {
             cancelAnimationFrame(sweep); var t0 = performance.now();
@@ -336,10 +345,10 @@
             g.globalAlpha = 1;
         }
         watch(court, function (on) { seen = on; if (on && !frame) { frame = requestAnimationFrame(sky); } });
-        stops.push(function () { seen = false; });
+        stops.push(function () { seen = false; clearTimeout(telling); });
         work(); m = nowMinutes(); paint();
         var played = false;
-        watch(court, function (on) { if (on && !all) load().then(function () { var c = guess(); if (c && live) { city = c; work(); if (!sweep) { m = nowMinutes(); paint(); } } }).catch(function () {}); }, '900px');
+        watch(court, function (on) { if (on && !all && !Now.city) load().then(function () { var c = guess(); if (c && live) { city = c; work(); if (!sweep) { m = nowMinutes(); paint(); } } }).catch(function () {}); }, '900px');
         watch(court, function (on) { if (on && !played) { played = true; toNow('day'); } }, '0px 0px -35% 0px');
     }
 

@@ -9,32 +9,32 @@
     var root = document.documentElement;
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Day or night: each picture with a day version shows it by day. The other
-    // look is loaded when the visitor comes near, so a switch never waits for
-    // it and nobody loads pictures they never see.
-    function pictures() { return document.querySelectorAll('img[data-day]'); }
-    var near = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-            if (!e.isIntersecting) return;
-            near.unobserve(e.target);
-            new Image().src = root.dataset.theme === 'day' ? e.target.dataset.night : e.target.dataset.day;
-        });
-    }, { rootMargin: '300px' }) : null;
-    function readyPictures() {
-        pictures().forEach(function (img) {
-            if (img.dataset.night) return;
-            img.dataset.night = img.getAttribute('src');
-            if (near) near.observe(img);
+    // The app's pictures show the app as it looks at that time of day: now
+    // where the visitor is, or where the sun is pulled to in the prayer times
+    // (js/live.js). The day and night switch picks the matching one.
+    var NAMES = { fajr: 'at Fajr', sunrise: 'after sunrise', dhuhr: 'at Dhuhr', asr: 'at Asr', sunset: 'before sunset', maghrib: 'at Maghrib', isha: 'at Isha' };
+    var pulled = null, shown = '';
+    function pictures() {
+        var look = root.dataset.theme === 'day' ? 'day' : 'night', now = Now.now();
+        var at = pulled || (Now.look(now) === look ? now : look === 'day' ? 'dhuhr' : 'isha');
+        if (at === shown) return;
+        shown = at;
+        document.querySelectorAll('.app-time').forEach(function (e) { e.textContent = NAMES[at]; });
+        document.querySelectorAll('img[data-app]').forEach(function (img) {
+            var src = 'img/app/' + img.dataset.app + '_' + at + '.webp', box = img.getBoundingClientRect();
+            if (img.getAttribute('src') === src) return;
+            // In view the old one stays until the new one is there.
+            if (box.bottom < 0 || box.top > innerHeight || !img.complete) { img.src = src; return; }
+            var next = new Image(); next.onload = next.onerror = function () { if (shown === at) img.src = src; }; next.src = src;
         });
     }
-    readyPictures();
+    window.AppPictures = { at: function (moment) { pulled = moment; pictures(); } };
 
     function show(look) {
         root.dataset.theme = look;
-        pictures().forEach(function (img) {
-            var src = look === 'day' ? img.dataset.day : img.dataset.night;
-            if (img.getAttribute('src') !== src) img.setAttribute('src', src);
-        });
+        // The browser's own bars go with the sky.
+        document.querySelector('meta[name=theme-color]').content = look === 'day' ? '#95d4ef' : '#12204b';
+        pictures();
         if (sound.playing) sound.crossfade(look);
         if (window.Live) window.Live.look(look);
     }
@@ -99,7 +99,7 @@
     function live() {
         if (!document.querySelector('[data-live]')) return;
         if (window.Live) { window.Live.start(); return; }
-        ['js/words.js', 'js/prayer.js', 'js/live.js'].forEach(function (src) {
+        ['js/words.js', 'js/live.js'].forEach(function (src) {
             var el = document.createElement('script');
             el.src = src + version;
             el.async = false;
@@ -125,10 +125,6 @@
         else sound.start();
     });
 
-    function saved() {
-        try { return localStorage.getItem('sheikhify-theme'); } catch (e) { return null; }
-    }
-
     show(root.dataset.theme === 'day' ? 'day' : 'night');
     live();
 
@@ -137,7 +133,9 @@
     document.querySelectorAll('.theme-toggle').forEach(function (button) {
         button.addEventListener('click', function () {
             var look = root.dataset.theme === 'day' ? 'night' : 'day';
-            try { localStorage.setItem('sheikhify-theme', look); } catch (e) {}
+            // For this visit: the next one follows the sky again.
+            try { sessionStorage.setItem('sheikhify-theme', look); } catch (e) {}
+            pulled = null;
             if (!document.startViewTransition || reduce) {
                 show(look);
                 return;
@@ -154,13 +152,15 @@
         });
     });
 
-    // Following the device's setting until the visitor picks a look.
-    var light = window.matchMedia('(prefers-color-scheme: light)');
-    var follow = function (e) {
-        var choice = saved();
-        if (choice !== 'day' && choice !== 'night') show(e.matches ? 'day' : 'night');
-    };
-    if (light.addEventListener) light.addEventListener('change', follow);
+    // Left open, the page goes on with the day, unless the visitor picked a look.
+    function follow() {
+        if (document.hidden) return;
+        var picked = null; try { picked = sessionStorage.getItem('sheikhify-theme'); } catch (e) {}
+        var look = Now.look(Now.now());
+        if (!picked && look !== root.dataset.theme) show(look); else pictures();
+    }
+    setInterval(follow, 60000);
+    document.addEventListener('visibilitychange', follow);
 
     // "Get the app": straight to the store on iPhone, iPad, Mac and Android,
     // to the download box anywhere else.
@@ -230,7 +230,7 @@
             });
             if (push) history.pushState({}, '', url.href);
             shownPath = url.pathname;
-            readyPictures();
+            shown = ''; pulled = null;
             show(root.dataset.theme === 'day' ? 'day' : 'night');
             reveal();
             live();

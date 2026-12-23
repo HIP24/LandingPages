@@ -80,7 +80,7 @@ body {
     color: var(--text);
     line-height: 1.6;
     background: linear-gradient(180deg, #0b1839 0%, #1a2a5c 45%, #0a1028 100%) fixed;
-    background-color: #0a1028;
+    background-color: #12204b;
     min-height: 100vh;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
@@ -101,6 +101,31 @@ body::after {
 
 :root[data-theme='day'] body::after {
     opacity: 1;
+}
+
+/* On an iPhone the page also shows behind Safari's own bars, where the fixed
+   sky above does not reach. */
+:root[data-theme='day'] body {
+    background: #95d4ef;
+}
+
+/* Not seen itself: Safari takes the colour of its lower bar from what stands
+   at the bottom edge, and there the day sky is almost white. */
+.edge {
+    position: fixed;
+    z-index: 101;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 16px;
+    padding-top: 16px;
+    background-color: #0d1a3f;
+    background-clip: content-box;
+    pointer-events: none;
+}
+
+:root[data-theme='day'] .edge {
+    background-color: #e6eff5;
 }
 
 /* Faint stars over the whole page, as in the app's night sky. */
@@ -379,6 +404,7 @@ section {
     margin-top: 12px;
     color: var(--text-soft);
     font-size: 1.1rem;
+    text-wrap: balance;
 }
 
 .card li::before {
@@ -2984,6 +3010,16 @@ h3 {
     .adhan {
         padding: 14px 8px;
         font-size: 0.86rem;
+    }
+
+    /* The name needs the room. Day and night still follow the time of day. */
+    .nav .theme-toggle {
+        display: none;
+    }
+
+    .talk-buttons button {
+        width: 48px;
+        height: 48px;
     }
 }
 
