@@ -100,7 +100,7 @@
             var rows = S.agenda === 'today' ? dueOn(0).map(function (p) { return [p, 0]; }) : S.agenda === 'overdue' ? late().map(function (p) { return [p, p.on]; }) : [0, 1, 2, 3, 4, 5, 6].reduce(function (a, n) { return a.concat(dueOn(n).map(function (p) { return [p, n]; })); }, []);
             var lateN = late().length, unread = inbox.filter(function (m) { return !m.read; }).length;
             return '<div class="top"><div class="brandbar">' + '<img src="img/logo_nav.webp" alt=""><b>Horselegant</b><em>' + T('free_label') + '</em></div><button type="button" class="bellbar" data-do="bell" aria-label="' + T('notifications') + '">' + ic('notifications') + (unread ? '<i>' + unread + '</i>' : '') + '</button></div>'
-                + '<div class="scroll"><div class="hi" data-greet>' + T(greet()) + '</div><div class="line"><span>' + today.toLocaleDateString(loc(), { weekday: 'long', month: 'long', day: 'numeric' }) + '</span><span>' + svg('pin') + 'Vienna</span></div>'
+                + '<div class="scroll"><div class="hi" data-greet>' + hello() + '</div><div class="line"><span>' + today.toLocaleDateString(loc(), { weekday: 'long', month: 'long', day: 'numeric' }) + '</span><span>' + svg('pin') + 'Vienna</span></div>'
                 + '<button type="button" class="weather hint" data-do="sheet|forecast"><i class="disc"></i><img class="c1" src="img/sky/deck_1.webp" alt=""><img class="c2" src="img/sky/fair_3.webp" alt=""><b data-clock>' + hour(S.clock) + '</b><strong>' + deg(week[0].hi) + S.temp + '</strong><span class="risk"><img src="img/app/hoof.webp" alt=""><i class="dot low"></i>' + T('laminitis_risk_low') + '</span></button>'
                 + '<div class="cap">' + T('horstories_title') + '</div><div class="stories">' + horses.map(function (h) { return '<button type="button" data-do="story|' + h.id + '"><img src="' + face(h.id) + '" alt=""><span>' + safe(h.name) + '</span></button>'; }).join('') + '</div>'
                 + '<div class="cap">' + T('agenda') + '</div><div class="card agenda">' + seg('agenda', [['today', 'today', ic('day')], ['week', 'this_week', ic('week')], ['overdue', 'overdue', lateN ? '<i class="num">' + lateN + '</i>' : '']])
@@ -219,6 +219,7 @@
         lang: function () { return '<b class="sh">' + T('language') + '</b><div class="langs">' + LANGS.map(function (l) { return '<button type="button" lang="' + l[0] + '" data-do="lang|' + l[0] + '" aria-pressed="' + (S.lang === l[0]) + '">' + l[1] + '</button>'; }).join('') + '</div>'; },
         switch: function () { return '<b class="sh">' + T('horses') + '</b>' + horses.map(function (h) { return '<button type="button" class="card fc" data-do="swap|' + h.id + '"><img class="ph" src="' + face(h.id) + '" alt=""><b>' + safe(h.name) + '</b>' + svg('next') + '</button>'; }).join(''); }
     };
+    function hello() { return T(greet()) + (S.lang === 'ar' ? '، ' : ', ') + 'Nour'; }
     function greet() { var h = S.clock / 60; return h >= 22 ? 'good_night' : h >= 18 ? 'good_evening' : h >= 12 ? 'good_afternoon' : 'good_morning'; }
 
     // ---------------------------------------------------------------- drawing
@@ -301,7 +302,7 @@
     P.roll = function (u) { var s = $('.scroll'); if (!s || S.used || S.sheet) return; var room = s.scrollHeight - s.clientHeight; s.scrollTop = Math.min(room, 230) * u; };
     P.time = function (min, look) {
         if (min !== S.clock || !P.lit) {
-            P.lit = true; S.clock = min; Array.prototype.forEach.call(el.querySelectorAll('[data-clock]'), function (c) { c.textContent = hour(min); }); var g = $('[data-greet]'); if (g) g.textContent = T(greet());
+            P.lit = true; S.clock = min; Array.prototype.forEach.call(el.querySelectorAll('[data-clock]'), function (c) { c.textContent = hour(min); }); var g = $('[data-greet]'); if (g) g.textContent = hello();
             Object.keys(look).forEach(function (k) { el.style.setProperty(k, look[k]); });
         }
     };
