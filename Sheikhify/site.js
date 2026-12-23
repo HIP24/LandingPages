@@ -2,17 +2,29 @@
 // visitor's store, and sections fading in as they come into view. The hero
 // is the app's scene as SVG (img/hero_*.svg), animated inside itself.
 (function () {
+    // The version in this file's own address (site.js?v=1) goes on to the
+    // scripts and scenes it loads, so new and old files never meet.
+    var own = document.currentScript.src, at = own.indexOf('?');
+    var version = window.SiteVersion = at < 0 ? '' : own.slice(at);
     var root = document.documentElement;
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Day or night: each picture with a day version shows it by day. Every
-    // picture is loaded up front, so a switch never waits for one.
+    // Day or night: each picture with a day version shows it by day. The other
+    // look is loaded when the visitor comes near, so a switch never waits for
+    // it and nobody loads pictures they never see.
     function pictures() { return document.querySelectorAll('img[data-day]'); }
+    var near = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            near.unobserve(e.target);
+            new Image().src = root.dataset.theme === 'day' ? e.target.dataset.night : e.target.dataset.day;
+        });
+    }, { rootMargin: '300px' }) : null;
     function readyPictures() {
         pictures().forEach(function (img) {
             if (img.dataset.night) return;
             img.dataset.night = img.getAttribute('src');
-            new Image().src = img.dataset.day;
+            if (near) near.observe(img);
         });
     }
     readyPictures();
@@ -24,6 +36,7 @@
             if (img.getAttribute('src') !== src) img.setAttribute('src', src);
         });
         if (sound.playing) sound.crossfade(look);
+        if (window.Live) window.Live.look(look);
     }
 
     // Background sounds: the app's own day and night ambience, quiet, off
@@ -71,10 +84,28 @@
                 fade(on, level, 1500);
                 fade(off, 0, 1500, function () { off.pause(); });
             },
+            // Quieter while the Sheikh speaks or the adhan plays.
+            hush: function (on) {
+                if (api.playing) fade(tracks[root.dataset.theme === 'day' ? 'day' : 'night'], on ? 0.03 : level, 500);
+            },
             pauseAll: function () { Object.keys(tracks).forEach(function (k) { tracks[k].pause(); }); }
         };
         return api;
     })();
+
+    window.Ambience = sound;
+
+    // The home page's live parts (js/live.js), loaded only where there are any.
+    function live() {
+        if (!document.querySelector('[data-live]')) return;
+        if (window.Live) { window.Live.start(); return; }
+        ['js/words.js', 'js/prayer.js', 'js/live.js'].forEach(function (src) {
+            var el = document.createElement('script');
+            el.src = src + version;
+            el.async = false;
+            document.head.appendChild(el);
+        });
+    }
 
     // Off on every visit: browsers only let sound start from a tap or click,
     // so the switch never shows it on while it is silent.
@@ -99,6 +130,7 @@
     }
 
     show(root.dataset.theme === 'day' ? 'day' : 'night');
+    live();
 
     // The switch: the new look sweeps over the old with a soft edge (see
     // style.css); without view transitions, the scene cross-fades.
@@ -201,6 +233,7 @@
             readyPictures();
             show(root.dataset.theme === 'day' ? 'day' : 'night');
             reveal();
+            live();
             land(url);
         }).catch(function () { location.href = url.href; });
     }

@@ -9,16 +9,19 @@
         content="Sheikhify is your personal Sheikh, there for you day and night: talk or chat with him in your own language, prayer times with a beautiful adhan, and the Quran with the Sheikh beside you.">
     <meta name="theme-color" content="#0b1839">
 
+    <link rel="canonical" href="https://hip24.github.io/LandingPages/Sheikhify/">
+
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://hip24.github.io/LandingPages/Sheikhify/">
     <meta property="og:title" content="Sheikhify – Your personal Sheikh">
     <meta property="og:description"
         content="Talk or chat with your personal Sheikh, day or night. Prayer times with a beautiful adhan, and the Quran with the Sheikh beside you.">
     <meta property="og:image" content="https://hip24.github.io/LandingPages/Sheikhify/img/hero.jpg">
+    <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="preload" href="fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/Inter-Bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css?v=2">
     <link rel="icon" type="image/png" href="img/favicon.png">
     <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
     <script>
@@ -31,6 +34,7 @@
                 t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'day' : 'night';
             }
             document.documentElement.dataset.theme = t;
+            document.documentElement.classList.add('js');
         })();
     </script>
 </head>
@@ -58,10 +62,10 @@
 
     <main>
         <header class="hero">
-            <div class="hero-media" aria-hidden="true">
-                <img class="hero-night" src="img/hero_night.svg" alt="" width="3840" height="1646"
+            <div class="hero-media" data-live="hero">
+                <img class="hero-night" src="img/hero_night.svg?v=2" alt="" width="3600" height="1230"
                     fetchpriority="high">
-                <img class="hero-day" src="img/hero_day.svg" alt="" width="3840" height="1646">
+                <img class="hero-day" src="img/hero_day.svg?v=2" alt="" width="3600" height="1230">
             </div>
             <div class="wrap">
                 <div class="hero-card glass">
@@ -82,67 +86,105 @@
             </div>
         </header>
 
-        <section id="features">
+        <section id="features" class="talk-part" data-live="talk">
+            <div class="wrap duo">
+                <div class="words reveal">
+                    <h2>Talk to the Sheikh</h2>
+                    <p>Speak naturally, the way you would to a wise friend. He listens and answers out loud, in your own language.</p>
+                    <div class="langs" role="group" aria-label="Language of the examples"></div>
+                    <p class="note">Here you only hear his greeting. In the app you simply speak, and he answers.</p>
+                </div>
+                <div class="phone tall reveal">
+                    <div class="screen">
+                        <div class="scene"></div>
+                        <div class="talk-head"><b>Sheikh</b><span class="talk-time">00:00</span></div>
+                        <div class="talk-log" aria-live="polite"></div>
+                        <button type="button" class="talk-go"><svg viewBox="0 0 24 24" fill="none"><path d="M2.5 12C2.5 7.52166 2.5 5.28249 3.89124 3.89124C5.28249 2.5 7.52166 2.5 12 2.5C16.4783 2.5 18.7175 2.5 20.1088 3.89124C21.5 5.28249 21.5 7.52166 21.5 12C21.5 16.4783 21.5 18.7175 20.1088 20.1088C18.7175 21.5 16.4783 21.5 12 21.5C7.52166 21.5 5.28249 21.5 3.89124 20.1088C2.5 18.7175 2.5 16.4783 2.5 12Z" stroke="currentColor" stroke-width="1.7"/><path d="M12 8V16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M9 10V14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M6 11V13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M15 10V14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M18 11V13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/></svg>Talk</button>
+                        <div class="talk-bar">
+                            <div class="wave" aria-hidden="true"></div>
+                            <span class="talk-state"></span>
+                            <div class="talk-buttons">
+                                <button type="button" class="talk-globe" aria-label="Next language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.8"/><path d="M3.2 12h17.6M12 3.2c2.6 2.5 3.8 5.4 3.8 8.8s-1.2 6.3-3.8 8.8c-2.6-2.5-3.8-5.4-3.8-8.8S9.400 5.700 12 3.200z"/></svg></button>
+                                <button type="button" class="talk-text" aria-label="Show the words" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.500h16v11.500H9.500L5.500 20.300V17H4z"/></svg></button>
+                                <button type="button" class="talk-mic" aria-label="Mute the microphone" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/><path class="slash" d="M4 4l16 16"/></svg></button>
+                                <button type="button" class="talk-end" aria-label="End the talk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/></svg></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="chat-part" data-live="chat">
             <div class="wrap">
-                <div class="section-head reveal">
-                    <h2>Day or night, he is here for you</h2>
-                </div>
-
-                <div class="feature reveal">
-                    <div class="feature-text glass">
-                        <div class="card-head"><span class="card-icon glass-control" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M2.5 12C2.5 7.52166 2.5 5.28249 3.89124 3.89124C5.28249 2.5 7.52166 2.5 12 2.5C16.4783 2.5 18.7175 2.5 20.1088 3.89124C21.5 5.28249 21.5 7.52166 21.5 12C21.5 16.4783 21.5 18.7175 20.1088 20.1088C18.7175 21.5 16.4783 21.5 12 21.5C7.52166 21.5 5.28249 21.5 3.89124 20.1088C2.5 18.7175 2.5 16.4783 2.5 12Z" stroke="currentColor" stroke-width="1.7"/><path d="M12 8V16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M9 10V14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M6 11V13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M15 10V14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M18 11V13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/></svg></span><h3>Talk to the Sheikh</h3></div>
-                        <p>Speak naturally, the way you would to a wise friend. He listens and answers out loud, in
-                            your own language.</p>
-                        <ul>
-                            <li>Voice conversations, no typing needed</li>
-                            <li>English, Arabic, Turkish, German, French, Spanish and Italian</li>
-                        </ul>
+                <div class="chat glass reveal">
+                    <div class="chat-side">
+                        <h2>Ask him anything</h2>
+                        <p>Questions about prayer, family, worries or faith: he answers warmly, from the Quran and Sunnah.</p>
+                        <ul class="asks" aria-label="Example questions"></ul>
                     </div>
-                    <div class="phone"><img src="img/screen_talk.jpg" data-day="img/day/screen_talk.jpg" alt="The Sheikh listening in a talk"
-                            loading="lazy" width="900" height="1955"></div>
-                </div>
-
-                <div class="feature flip reveal">
-                    <div class="phone"><img src="img/screen_chat.jpg" data-day="img/day/screen_chat.jpg" alt="A chat with the Sheikh about patience"
-                            loading="lazy" width="900" height="1955"></div>
-                    <div class="feature-text glass">
-                        <div class="card-head"><span class="card-icon glass-control" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M21.5 12C21.5 17.2467 17.2467 21.5 12 21.5C10.3719 21.5 8.8394 21.0904 7.5 20.3687C5.63177 19.362 4.37462 20.2979 3.26592 20.4658C3.09774 20.4913 2.93024 20.4302 2.80997 20.31C2.62741 20.1274 2.59266 19.8451 2.6935 19.6074C3.12865 18.5818 3.5282 16.6382 2.98341 15C2.6698 14.057 2.5 13.0483 2.5 12C2.5 6.75329 6.75329 2.5 12 2.5C17.2467 2.5 21.5 6.75329 21.5 12Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M12.1257 12H12.0007M8.125 12H8M16.125 12H16M12.2507 12C12.2507 12.1381 12.1388 12.25 12.0007 12.25C11.8627 12.25 11.7507 12.1381 11.7507 12C11.7507 11.8619 11.8627 11.75 12.0007 11.75C12.1388 11.75 12.2507 11.8619 12.2507 12ZM8.25 12C8.25 12.1381 8.13807 12.25 8 12.25C7.86193 12.25 7.75 12.1381 7.75 12C7.75 11.8619 7.86193 11.75 8 11.75C8.13807 11.75 8.25 11.8619 8.25 12ZM16.25 12C16.25 12.1381 16.1381 12.25 16 12.25C15.8619 12.25 15.75 12.1381 15.75 12C15.75 11.8619 15.8619 11.75 16 11.75C16.1381 11.75 16.25 11.8619 16.25 12Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/></svg></span><h3>Ask him anything</h3></div>
-                        <p>Questions about prayer, family, worries or faith: the Sheikh answers warmly, from the
-                            Quran and Sunnah.</p>
-                        <ul>
-                            <li>He remembers what you shared and checks in on you</li>
-                            <li>Every chat and talk kept, to open and continue any time</li>
-                        </ul>
+                    <div class="chat-room">
+                        <div class="langs" role="group" aria-label="Language of the chat"></div>
+                        <div class="chat-log" tabindex="0" aria-live="polite" aria-label="Example chat"></div>
+                        <a class="chat-input" href="#download"><span>Ask Sheikh anything…</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5.500M6 11l6-6 6 6"/></svg></i></a>
                     </div>
                 </div>
+                <p class="after reveal">He remembers what you shared and checks in on you. Every chat and talk is kept, so you can go on where you stopped.</p>
+            </div>
+        </section>
 
-                <div class="feature reveal">
-                    <div class="feature-text glass">
-                        <div class="card-head"><span class="card-icon glass-control" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><h3>Your prayer times</h3></div>
-                        <p>Accurate times for your city, right beside the Sheikh, with a beautiful adhan when a
-                            prayer comes in.</p>
-                        <ul>
-                            <li>Pick your city once, the times follow every day</li>
-                            <li>The adhan plays in the app, and respects silent mode</li>
-                        </ul>
+        <section class="times-part" data-live="times" aria-labelledby="times-title">
+            <div class="wrap wide">
+                <div class="words middle reveal">
+                    <h2 id="times-title">Your prayer times</h2>
+                    <p>The right times for your city, with a beautiful adhan when a prayer comes in. Pull the sun through the day.</p>
+                </div>
+                <div class="court reveal">
+                    <div class="sky s-night"></div><div class="sky s-dawn"></div><div class="sky s-dusk"></div><div class="sky s-day"></div><div class="sky s-rose"></div><div class="sky s-gold"></div><div class="sky s-fire"></div>
+                    <canvas aria-hidden="true"></canvas>
+                    <i class="sun-disc" aria-hidden="true"></i><svg class="moon-disc" viewBox="560 190 140 150" aria-hidden="true"><path d="M604.8,203.3 A61.1,61.1 0 1 0 685.0,292.4 A61.9,61.9 0 0 1 604.8,203.3 Z" fill="#efe3cb"/></svg>
+                    <img class="land l-night" src="img/court_night.svg" alt="" loading="lazy" width="2156" height="1900">
+                    <img class="land l-day" src="img/court_day.svg" alt="The Kaaba in its courtyard" loading="lazy" width="2156" height="1900">
+                    <div class="ground"></div>
+                    <div class="tablet"><div class="tablet-screen"><h3>Prayer Times</h3><ol></ol><small></small></div></div>
+                    <div class="court-low">
+                    <div class="court-bar glass">
+                        <button type="button" class="city-pick" aria-expanded="false" aria-label="Choose your city"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c4.500-4.700 6.700-8 6.700-11A6.700 6.700 0 0 0 5.300 10c0 3 2.200 6.300 6.700 11z"/><circle cx="12" cy="10" r="2.300"/></svg><span class="city-name">Makkah</span></button>
+                        <div class="slide"><div class="slide-top"><b class="sky-clock">12:00</b><span class="next-prayer"></span><button type="button" class="to-now" hidden>Now</button></div>
+                            <input class="sun-slider" type="range" min="0" max="1439" value="720" aria-label="Time of day"></div>
+                        <button type="button" class="adhan" aria-pressed="false"><i class="waves" aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Hear the adhan</span></button>
                     </div>
-                    <div class="phone"><img src="img/screen_prayer_times.jpg" data-day="img/day/screen_prayer_times.jpg"
-                            alt="Prayer times for Vienna by the Sheikh" loading="lazy" width="900" height="1955">
+                    <div class="city-box glass" hidden>
+                        <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg><input type="search" placeholder="Search for a city" autocomplete="off" spellcheck="false" aria-label="Search for a city"></label>
+                        <ul></ul>
+                        <p class="none" hidden>No city by that name. A larger city nearby works too.</p>
+                        <small>City list from <a href="https://www.geonames.org" rel="noopener">GeoNames</a> (CC BY 4.0)</small>
+                    </div>
                     </div>
                 </div>
+            </div>
+        </section>
 
-                <div class="feature flip reveal">
-                    <div class="phone"><img src="img/screen_quran_reader.jpg" data-day="img/day/screen_quran_reader.jpg"
-                            alt="Al-Faatiha in the Quran reader with Ask Sheikh on each verse" loading="lazy"
-                            width="900" height="1955"></div>
-                    <div class="feature-text glass">
-                        <div class="card-head"><span class="card-icon glass-control" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M21 17H6.5C5.11929 17 4 18.1193 4 19.5C4 20.8807 5.11929 22 6.5 22H21" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"/><path d="M21 22C19.6193 22 18.5 20.8807 18.5 19.5C18.5 18.1193 19.6193 17 21 17" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"/><path d="M13.6716 6.67157L12.5 5.5L11.3284 6.67157H9.67157V8.32843L8.5 9.5L9.67157 10.6716V12.3284H11.3284L12.5 13.5L13.6716 12.3284H15.3284V10.6716L16.5 9.5L15.3284 8.32843V6.67157H13.6716Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M4 19.5V5.5C4 3.567 5.567 2 7.5 2H17.5C19.433 2 21 3.567 21 5.5V17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/></svg></span><h3>Read the Quran, ask about any verse</h3></div>
-                        <p>All 114 surahs in Arabic, with transliteration and translation. Tap Ask Sheikh on any
-                            verse and he explains it to you.</p>
-                        <ul>
-                            <li>Mark the verses you have read and track your progress</li>
-                            <li>Text size to suit your eyes</li>
-                        </ul>
+        <section class="quran-part" data-live="quran">
+            <div class="wrap duo flip">
+                <div class="reader glass reveal">
+                    <div class="surah"><p><b>The Opening</b><span class="surah-name" lang="ar" dir="rtl"></span></p>
+                        <div class="read-bar"><i></i></div><div class="read-line"><span class="read-count">Completed: 0/7</span><span class="read-part">0%</span></div></div>
+                    <div class="verse-top"><span class="verse-no">1</span><button type="button" class="mark" aria-pressed="false" aria-label="Mark this verse as read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.500 12.500l3.500 3.500 7.500-8"/></svg></button>
+                        <button type="button" class="ask-verse"><img src="img/logo_nav.png" alt="" width="30" height="30">Ask Sheikh</button></div>
+                    <div class="verse"><p class="ar" lang="ar" dir="rtl"></p><p class="tl"></p><p class="en"></p></div>
+                    <div class="verse-nav"><button type="button" class="prev" aria-label="Previous verse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.500 5.500L8 12l6.500 6.500"/></svg></button><div class="verse-dots"></div><button type="button" class="next" aria-label="Next verse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.500 5.500L16 12l-6.500 6.500"/></svg></button></div>
+                    <div class="ask-sheet" hidden><div class="sheet-top"><b class="sheet-title"></b><button type="button" class="sheet-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/></svg></button></div>
+                        <p class="sheet-q"></p><p class="sheet-a">He explains it to you in the app.</p><a class="nav-get" href="#download">Get the app</a></div>
+                </div>
+                <div class="words reveal">
+                    <h2>Read the Quran, ask about any verse</h2>
+                    <p>All 114 surahs in Arabic, with transliteration and translation. Tap Ask Sheikh on any verse and he explains it to you.</p>
+                    <div class="settings">
+                        <label><input type="checkbox" data-text="ar" checked><i></i>Arabic</label>
+                        <label><input type="checkbox" data-text="tl" checked><i></i>Transliteration</label>
+                        <label><input type="checkbox" data-text="en" checked><i></i>Translation</label>
+                        <label class="size"><span aria-hidden="true">A</span><input class="text-size" type="range" min="80" max="140" value="100" aria-label="Text size"><span aria-hidden="true">A</span></label>
                     </div>
                 </div>
             </div>
@@ -150,34 +192,29 @@
 
         <section aria-labelledby="screens-title">
             <div class="section-head reveal">
-                <span class="eyebrow">A look inside</span>
                 <h2 id="screens-title">The whole app</h2>
             </div>
             <div class="gallery reveal" tabindex="0" aria-label="Screens of the app">
-                <figure><img src="img/screen_home.jpg" data-day="img/day/screen_home.jpg" alt="Home: the Sheikh by the Kaaba at night" loading="lazy"
+                <figure><img src="img/screen_home.webp" data-day="img/day/screen_home.webp" alt="Home: the Sheikh by the Kaaba at night" loading="lazy"
                         width="900" height="1955">
                     <figcaption>Home</figcaption>
                 </figure>
-                <figure><img src="img/screen_talk.jpg" data-day="img/day/screen_talk.jpg" alt="A talk with the Sheikh" loading="lazy" width="600"
+                <figure><img src="img/screen_talk.webp" data-day="img/day/screen_talk.webp" alt="A talk with the Sheikh" loading="lazy" width="600"
                         height="1304">
                     <figcaption>Talk</figcaption>
                 </figure>
-                <figure><img src="img/screen_prayer_times.jpg" data-day="img/day/screen_prayer_times.jpg" alt="Prayer times" loading="lazy" width="600"
+                <figure><img src="img/screen_prayer_times.webp" data-day="img/day/screen_prayer_times.webp" alt="Prayer times" loading="lazy" width="600"
                         height="1304">
                     <figcaption>Prayer times</figcaption>
                 </figure>
-                <figure><img src="img/screen_chat.jpg" data-day="img/day/screen_chat.jpg" alt="A chat" loading="lazy" width="900" height="1955">
+                <figure><img src="img/screen_chat.webp" data-day="img/day/screen_chat.webp" alt="A chat" loading="lazy" width="900" height="1955">
                     <figcaption>Chat</figcaption>
                 </figure>
-                <figure><img src="img/screen_history.jpg" data-day="img/day/screen_history.jpg" alt="History of chats and talks" loading="lazy"
-                        width="900" height="1955">
-                    <figcaption>History</figcaption>
-                </figure>
-                <figure><img src="img/screen_quran.jpg" data-day="img/day/screen_quran.jpg" alt="All 114 surahs with progress" loading="lazy"
+                <figure><img src="img/screen_quran.webp" data-day="img/day/screen_quran.webp" alt="All 114 surahs with progress" loading="lazy"
                         width="900" height="1955">
                     <figcaption>Quran</figcaption>
                 </figure>
-                <figure><img src="img/screen_quran_reader.jpg" data-day="img/day/screen_quran_reader.jpg" alt="The Quran reader" loading="lazy" width="600"
+                <figure><img src="img/screen_quran_reader.webp" data-day="img/day/screen_quran_reader.webp" alt="The Quran reader" loading="lazy" width="600"
                         height="1304">
                     <figcaption>Ask about a verse</figcaption>
                 </figure>
@@ -187,7 +224,6 @@
         <section id="plans">
             <div class="wrap">
                 <div class="section-head reveal">
-                    <span class="eyebrow">Free and Premium</span>
                     <h2>Start free</h2>
                     <p>Try the Sheikh for free. Premium removes the limits.</p>
                 </div>
@@ -215,7 +251,6 @@
         <section id="faq">
             <div class="wrap">
                 <div class="section-head reveal">
-                    <span class="eyebrow">Questions</span>
                     <h2>Good to know</h2>
                 </div>
                 <div class="faq reveal">
@@ -238,6 +273,28 @@
             </div>
         </section>
 
+        <section class="last">
+            <div class="wrap">
+                <div class="last-card reveal">
+                    <img src="img/logo_nav.png" alt="" width="120" height="120" loading="lazy">
+                    <h2>Start with a salam</h2>
+                    <p>The first 50 chat messages and 20 talk turns are free.</p>
+                    <p class="qr"><img src="img/qr.svg" alt="QR code to download Sheikhify" width="96" height="96" loading="lazy">Point your phone's camera here and the right store opens.</p>
+                    <div class="stores">
+                        <a class="store glass-control" href="https://apps.apple.com/app/id6760123606">
+                            <img src="img/ios.png" alt="">
+                            <span><small>Download on the</small><strong>App Store</strong></span>
+                        </a>
+                        <a class="store glass-control"
+                            href="https://play.google.com/store/apps/details?id=com.sheikhify.app">
+                            <img src="img/android.png" alt="">
+                            <span><small>Get it on</small><strong>Google Play</strong></span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <footer>
@@ -254,7 +311,7 @@
         </div>
     </footer>
 
-    <script src="site.js"></script>
+    <script src="site.js?v=2"></script>
 </body>
 
 </html>
