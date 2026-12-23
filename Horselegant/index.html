@@ -3,417 +3,183 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Horselegant</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Horselegant – All your horses in one app</title>
     <meta name="description"
-        content="The premium horse management app for equestrians. Track feeding schedules, health records, and tasks with elegance and ease.">
+        content="Feeding times, health records, farrier, papers, foals and costs for every horse, with reminders in time. Try the app right on the page. For iPhone and Android, free for up to 3 horses.">
+    <meta name="theme-color" content="#fac993">
+    <meta name="apple-itunes-app" content="app-id=6760302571">
+    <link rel="canonical" href="https://hip24.github.io/LandingPages/Horselegant/">
 
-    <!-- Open Graph / Social Media -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Horselegant">
+    <meta property="og:url" content="https://hip24.github.io/LandingPages/Horselegant/">
+    <meta property="og:title" content="All your horses in one app">
     <meta property="og:description"
-        content="Beautiful horse management made simple. Track feeding, health, and care with the most elegant equestrian app.">
-    <meta property="og:image" content="img/logo.png">
+        content="Feeds, farrier, vet, papers and bills, with a reminder in time. Try the app right on the page.">
+    <meta property="og:image" content="https://hip24.github.io/LandingPages/Horselegant/img/share.jpg">
+    <meta name="twitter:card" content="summary_large_image">
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap"
-        rel="stylesheet">
-
-    <!-- Stylesheet -->
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="img/logo_transparent_only.png">
-
-    <!-- Boxicons -->
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="preload" href="fonts/Outfit-Bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="home.css?v=8">
+    <link rel="stylesheet" href="phone.css?v=8">
+    <link rel="icon" type="image/png" href="img/icon.png">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"MobileApplication","name":"Horselegant","operatingSystem":"iOS, Android","applicationCategory":"LifestyleApplication","url":"https://hip24.github.io/LandingPages/Horselegant/","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}
+    </script>
 </head>
 
 <body>
-    <div class="container">
-        <!-- Navigation -->
-        <nav class="top-nav">
-            <!-- Mobile Menu Toggle -->
-            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
-                <span class="hamburger-line"></span>
-                <span class="hamburger-line"></span>
-                <span class="hamburger-line"></span>
-            </button>
+    <a class="skip" href="#screens">Skip to the page</a>
 
-            <a href="index.html" class="logo-brand mobile-hidden">
-                <img src="img/logo_transparent_only.png" alt="Horselegant Logo">
-                <span>Horselegant</span>
-            </a>
-            <div class="nav-links">
-                <a href="#features">Features</a>
-                <a href="#contact">Contact</a>
-                <a href="privacy.html">Privacy</a>
-                <a href="terms.html">Terms</a>
+    <!-- The stable: one scene that stays, from sunrise to night -->
+    <div class="world" aria-hidden="true">
+        <div class="sky"></div>
+        <canvas class="stars"></canvas>
+        <div class="sun"></div>
+        <div class="moon"></div>
+        <div class="clouds">
+            <svg class="far" viewBox="0 0 300 140" style="--y:10%;--w:190px;--s:190s;--d:-30s"><clipPath id="cl1"><circle cx="64" cy="100" r="28"/><circle cx="112" cy="78" r="40"/><circle cx="176" cy="70" r="46"/><circle cx="236" cy="100" r="28"/><rect x="36" y="92" width="228" height="40" rx="20"/></clipPath><g fill="var(--cs)"><circle cx="64" cy="100" r="28"/><circle cx="112" cy="78" r="40"/><circle cx="176" cy="70" r="46"/><circle cx="236" cy="100" r="28"/><rect x="36" y="92" width="228" height="40" rx="20"/></g><g fill="var(--cl)" clip-path="url(#cl1)"><circle cx="59" cy="91" r="25"/><circle cx="107" cy="69" r="37"/><circle cx="171" cy="61" r="43"/><circle cx="231" cy="91" r="25"/><rect x="36" y="70" width="220" height="42" rx="21"/></g></svg>
+            <svg class="far" viewBox="0 0 400 140" style="--y:17%;--w:250px;--s:210s;--d:-150s"><clipPath id="cl2"><circle cx="76" cy="98" r="34"/><circle cx="128" cy="74" r="46"/><circle cx="204" cy="56" r="56"/><circle cx="280" cy="78" r="44"/><circle cx="332" cy="100" r="30"/><rect x="42" y="92" width="320" height="40" rx="20"/></clipPath><g fill="var(--cs)"><circle cx="76" cy="98" r="34"/><circle cx="128" cy="74" r="46"/><circle cx="204" cy="56" r="56"/><circle cx="280" cy="78" r="44"/><circle cx="332" cy="100" r="30"/><rect x="42" y="92" width="320" height="40" rx="20"/></g><g fill="var(--cl)" clip-path="url(#cl2)"><circle cx="71" cy="89" r="31"/><circle cx="123" cy="65" r="43"/><circle cx="199" cy="47" r="53"/><circle cx="275" cy="69" r="41"/><circle cx="327" cy="91" r="27"/><rect x="42" y="70" width="312" height="42" rx="21"/></g></svg>
+            <svg class="" viewBox="0 0 460 140" style="--y:13%;--w:430px;--s:130s;--d:-24s"><clipPath id="cl3"><circle cx="70" cy="104" r="28"/><circle cx="124" cy="84" r="40"/><circle cx="188" cy="62" r="50"/><circle cx="262" cy="74" r="46"/><circle cx="330" cy="58" r="50"/><circle cx="398" cy="96" r="34"/><rect x="42" y="92" width="390" height="40" rx="20"/></clipPath><g fill="var(--cs)"><circle cx="70" cy="104" r="28"/><circle cx="124" cy="84" r="40"/><circle cx="188" cy="62" r="50"/><circle cx="262" cy="74" r="46"/><circle cx="330" cy="58" r="50"/><circle cx="398" cy="96" r="34"/><rect x="42" y="92" width="390" height="40" rx="20"/></g><g fill="var(--cl)" clip-path="url(#cl3)"><circle cx="65" cy="95" r="25"/><circle cx="119" cy="75" r="37"/><circle cx="183" cy="53" r="47"/><circle cx="257" cy="65" r="43"/><circle cx="325" cy="49" r="47"/><circle cx="393" cy="87" r="31"/><rect x="42" y="70" width="382" height="42" rx="21"/></g></svg>
+            <svg class="" viewBox="0 0 400 140" style="--y:30%;--w:330px;--s:112s;--d:-62s"><clipPath id="cl4"><circle cx="76" cy="98" r="34"/><circle cx="128" cy="74" r="46"/><circle cx="204" cy="56" r="56"/><circle cx="280" cy="78" r="44"/><circle cx="332" cy="100" r="30"/><rect x="42" y="92" width="320" height="40" rx="20"/></clipPath><g fill="var(--cs)"><circle cx="76" cy="98" r="34"/><circle cx="128" cy="74" r="46"/><circle cx="204" cy="56" r="56"/><circle cx="280" cy="78" r="44"/><circle cx="332" cy="100" r="30"/><rect x="42" y="92" width="320" height="40" rx="20"/></g><g fill="var(--cl)" clip-path="url(#cl4)"><circle cx="71" cy="89" r="31"/><circle cx="123" cy="65" r="43"/><circle cx="199" cy="47" r="53"/><circle cx="275" cy="69" r="41"/><circle cx="327" cy="91" r="27"/><rect x="42" y="70" width="312" height="42" rx="21"/></g></svg>
+            <svg class="" viewBox="0 0 300 140" style="--y:24%;--w:250px;--s:96s;--d:-84s"><clipPath id="cl5"><circle cx="64" cy="100" r="28"/><circle cx="112" cy="78" r="40"/><circle cx="176" cy="70" r="46"/><circle cx="236" cy="100" r="28"/><rect x="36" y="92" width="228" height="40" rx="20"/></clipPath><g fill="var(--cs)"><circle cx="64" cy="100" r="28"/><circle cx="112" cy="78" r="40"/><circle cx="176" cy="70" r="46"/><circle cx="236" cy="100" r="28"/><rect x="36" y="92" width="228" height="40" rx="20"/></g><g fill="var(--cl)" clip-path="url(#cl5)"><circle cx="59" cy="91" r="25"/><circle cx="107" cy="69" r="37"/><circle cx="171" cy="61" r="43"/><circle cx="231" cy="91" r="25"/><rect x="36" y="70" width="220" height="42" rx="21"/></g></svg>
+        </div>
+        <svg class="hills far" viewBox="0 0 3200 300" preserveAspectRatio="none"><path id="hf" d="M0 130C160 60 330 60 520 120S880 190 1060 110S1440 200 1600 130V300H0z"/><use href="#hf" x="1599"/></svg>
+        <svg class="hills mid" viewBox="0 0 3200 300" preserveAspectRatio="none"><path id="hm" d="M0 120C220 60 420 100 640 140S1060 40 1280 80S1380 180 1600 120V300H0z"/><use href="#hm" x="1599"/></svg>
+        <div class="yard">
+            <svg class="barn" viewBox="0 0 300 250">
+                <g stroke="#2a160c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+                    <path d="M40 118 72 60l78-38 78 38 32 58v124H40z" fill="#d8492b"/>
+                    <path d="M40 118v124h34V112z" fill="#b93820" stroke="none"/>
+                    <path d="M22 128 62 52l88-42 88 42 40 76-22 6-34-64-72-34-72 34-34 64z" fill="#6b4a3a"/>
+                    <path class="lit" d="M124 74h52v40h-52z" fill="#ffe3a8"/>
+                    <path d="M150 74v40M124 94h52" fill="none" stroke-width="5"/>
+                    <path d="M96 142h108v100H96z" fill="#f4d3a2"/>
+                    <path d="M96 142l108 100M204 142 96 242M150 142v100" fill="none" stroke="#a4552c" stroke-width="7"/>
+                    <path d="M96 142h108v100H96z" fill="none"/>
+                </g>
+            </svg>
+            <svg class="tree" viewBox="0 0 160 210"><g stroke="#2a160c" stroke-width="6" stroke-linejoin="round"><path d="M70 120h20l6 84H64z" fill="#8a5a34"/><path d="M80 8c26 0 40 18 40 34 20 4 32 20 30 40s-20 34-40 32c-8 12-52 12-60 0-20 2-40-12-40-32s12-36 32-40C42 24 56 8 80 8z" fill="#6fae45"/><path d="M58 40c4-8 12-14 22-14M36 78c0-8 4-14 12-18" fill="none" stroke="#a9d879" stroke-linecap="round"/></g></svg>
+        </div>
+        <svg class="fence" viewBox="0 0 1600 90" preserveAspectRatio="xMidYMax slice"><g stroke="#2a160c" stroke-width="4" fill="#c98f57"><path d="M-10 26h1620v13H-10zM-10 54h1620v13H-10z"/><g id="posts"></g></g></svg>
+        <div class="weather-fx"></div>
+        <canvas class="meadow"></canvas>
+        <div class="night-veil"></div>
+    </div>
+    <canvas class="actors" aria-hidden="true"></canvas>
+    <img class="horse-still" src="img/horse/foal.webp?v=5" alt="" loading="lazy" hidden>
+    <noscript><img class="stand-in" src="img/horse/foal.webp?v=5" alt="Biscuit, a brown foal"></noscript>
+    <button type="button" class="pet" aria-label="Pet the horse"></button>
+    <div class="thought" role="status" aria-live="polite"></div>
+
+    <nav class="nav" aria-label="Main">
+        <a class="nav-brand" href="index.html"><img src="img/logo_nav.webp" alt="" width="54" height="88">Horselegant</a>
+        <div class="nav-links"><a href="#app" data-jump="home">The app</a><a href="#screens">Screens</a><a href="#plans">Price</a><a href="#faq">Questions</a></div>
+        <button type="button" class="nav-round sound" aria-pressed="false" aria-label="Sounds">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none"/><path class="off" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/><path class="on" d="M16 9a4.5 4.5 0 0 1 0 6M18.8 6.3a8.4 8.4 0 0 1 0 11.4"/></svg>
+        </button>
+        <a class="nav-get" href="#get" data-get>Get the app</a>
+    </nav>
+
+    <main>
+        <section class="hero" id="top" data-time="6.5">
+            <div class="copy">
+                <h1>All your horses in one app</h1>
+                <p class="lead">Feeds, farrier, vet, papers and bills. Horselegant keeps track of it all and reminds you in time.</p>
+                <div class="stores">
+                    <a class="store" href="https://apps.apple.com/app/id6760302571"><img src="img/ios2.png" alt=""><span><small>Download on the</small>App Store</span></a>
+                    <a class="store" href="https://play.google.com/store/apps/details?id=com.horselegant.app&amp;referrer=utm_source%3Dwebsite"><img src="img/android.png" alt=""><span><small>Get it on</small>Google Play</span></a>
+                </div>
+                <a class="start" href="#app" data-jump="home"><span>The phone works. Tap around.</span></a>
             </div>
-        </nav>
+        </section>
 
-        <!-- New Mobile Navigation Drawer -->
-        <div class="mobile-nav-drawer" id="mobileNavDrawer">
-            <div class="mobile-nav-header">
-                <div class="mobile-nav-brand">
-                    <img src="img/logo_transparent_only.png" alt="Horselegant" class="mobile-nav-logo">
-                    <span class="mobile-nav-title">Horselegant</span>
+        <!-- The app itself: one phone that stays while the page scrolls through its screens -->
+        <div class="tour" id="app">
+            <div class="stage">
+                <div class="caps">
+                    <article class="cap-of" id="s-home" data-stop="home" data-time="7"><h2>Today at a glance</h2><p>The weather at your stable, every horse, and what is due today.</p></article>
+                    <article class="cap-of" id="s-horse" data-stop="horse" data-time="7.25"><h2>Put your horse in</h2><p>A name and a coat are enough to start. Try it with yours.</p></article>
+                    <article class="cap-of" id="s-feeding" data-stop="feeding" data-time="7.5"><h2>Every feed on time</h2><p>What, how much and when. Your phone reminds you at each one.</p></article>
+                    <article class="cap-of" id="s-weather" data-stop="weather" data-time="9"><h2>Is the grass safe?</h2><p>Cold nights and sun raise the sugar in grass. The app checks the laminitis risk, a week ahead.</p></article>
+                    <article class="cap-of" id="s-health" data-stop="health" data-time="11"><h2>One health record</h2><p>Vaccinations, farrier, dentist and worming, all with dates. Ready when the vet asks.</p></article>
+                    <article class="cap-of" id="s-schedule" data-stop="schedule" data-time="15"><h2>The farrier, every 6 weeks</h2><p>Put it in once. The task comes back by itself, with a reminder before.</p></article>
+                    <article class="cap-of" id="s-breeding" data-stop="breeding" data-time="16.5"><h2>340 days, counted</h2><p>Bella is close. Tap her record, enter the foaling date and see who arrives.</p></article>
+                    <article class="cap-of" id="s-papers" data-stop="papers" data-time="17.5"><h2>Papers with a date</h2><p>Coggins, insurance, health certificate. You get a reminder a week before one runs out.</p></article>
+                    <article class="cap-of" id="s-expenses" data-stop="expenses" data-time="18.4"><h2>What does a horse cost?</h2><p>Write down each bill. The app adds it up, per horse or for all of them.</p></article>
+                    <article class="cap-of" id="s-settings" data-stop="settings" data-time="19.8"><h2>In your language</h2><p>Pick one of 12 and watch the whole app change. Light or dark, as you like.</p></article>
+                    <div class="dots" role="group" aria-label="Go to a screen"><button type="button" data-jump="home" aria-label="Today at a glance"><img src="img/app/barn.webp" alt="" draggable="false"></button><button type="button" data-jump="horse" aria-label="Put your horse in"><img src="img/app/horse.webp" alt="" draggable="false"></button><button type="button" data-jump="feeding" aria-label="Every feed on time"><img src="img/app/food.webp" alt="" draggable="false"></button><button type="button" data-jump="weather" aria-label="Is the grass safe?"><img src="img/app/hoof.webp" alt="" draggable="false"></button><button type="button" data-jump="health" aria-label="One health record"><img src="img/app/health.webp" alt="" draggable="false"></button><button type="button" data-jump="schedule" aria-label="The farrier comes back"><img src="img/app/schedule.webp" alt="" draggable="false"></button><button type="button" data-jump="breeding" aria-label="340 days, counted"><img src="img/app/breeding.webp" alt="" draggable="false"></button><button type="button" data-jump="papers" aria-label="Papers that speak up"><img src="img/app/documentation.webp" alt="" draggable="false"></button><button type="button" data-jump="expenses" aria-label="What does a horse cost?"><img src="img/app/budget.webp" alt="" draggable="false"></button><button type="button" data-jump="settings" aria-label="In your language"><img src="img/app/languages.webp" alt="" draggable="false"></button></div>
                 </div>
-                <button class="mobile-nav-close" id="mobileNavClose" aria-label="Close navigation">
-                    <span class="material-symbols-outlined">close</span>
-                </button>
+                <div class="hold"><div class="phone" role="region" aria-label="The Horselegant app, ready to try"></div><noscript><img src="img/screens/home.webp" width="660" height="1430" alt="The app's home screen"></noscript></div>
             </div>
-
-            <nav class="mobile-nav-menu">
-                <div class="mobile-nav-section">
-                    <h4 class="mobile-nav-section-title">Navigation</h4>
-                    <div class="mobile-nav-links">
-                        <a href="#features" class="mobile-nav-item">
-                            <span class="material-symbols-outlined">star</span>
-                            <span>Features</span>
-                        </a>
-                        <a href="#contact" class="mobile-nav-item">
-                            <span class="material-symbols-outlined">email</span>
-                            <span>Contact</span>
-                        </a>
-                        <a href="privacy.html" class="mobile-nav-item">
-                            <span class="material-symbols-outlined">shield</span>
-                            <span>Privacy</span>
-                        </a>
-                        <a href="terms.html" class="mobile-nav-item">
-                            <span class="material-symbols-outlined">description</span>
-                            <span>Terms</span>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="mobile-nav-section">
-                    <h4 class="mobile-nav-section-title">Follow Us</h4>
-                    <div class="mobile-nav-social">
-                        <!-- Placeholder social links - modify as needed -->
-                        <!-- Twitter hidden for now
-                        <a href="#" class="mobile-nav-social-item">
-                            <i class='bx bxl-twitter'></i>
-                            <span>Twitter</span>
-                        </a>
-                        -->
-                        <a href="https://www.instagram.com/horselegant" class="mobile-nav-social-item" target="_blank" rel="noopener">
-                            <i class='bx bxl-instagram'></i>
-                            <span>Instagram</span>
-                        </a>
-                    </div>
-                </div>
-            </nav>
         </div>
 
-        <!-- Mobile Navigation Overlay -->
-        <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
-
-
-        <!-- Hero Section -->
-        <section class="hero">
-            <div class="hero-content">
-                <div class="hero-badge">Premium Equestrian Management</div>
-                <h1>Manage Your Horses</h1>
-                <p>The most elegant horse management app. Track feeding schedules, health records, and daily tasks with ease and grace.</p>
-                <div class="cta-group">
-                    <a href="https://play.google.com/store/apps/details?id=com.horselegant.app"
-                        class="btn-download btn-secondary" target="_blank" rel="noopener">
-                        <img src="img/android.png" alt="Android Icon">
-                        Get for Android
-                    </a>
-                    <a href="https://apps.apple.com/at/app/horselegant/id6760302571"
-                        class="btn-download btn-secondary" target="_blank" rel="noopener">
-                        <img src="img/ios.png" alt="iOS Icon">
-                        Get for iOS
-                    </a>
-                </div>
-
-                <!-- Social Media Links -->
-                <h3 class="follow-us">Follow us on</h3>
-                <div class="social-links-hero">
-                    <!-- Twitter hidden for now
-                    <a href="#" class="social-link social-x" aria-label="Follow us on Twitter">
-                        <i class='bx bxl-twitter social-icon'></i>
-                        <span>Twitter</span>
-                    </a>
-                    -->
-                    <a href="https://www.instagram.com/horselegant" class="social-link social-instagram" aria-label="Follow us on Instagram" target="_blank" rel="noopener">
-                        <i class='bx bxl-instagram social-icon'></i>
-                        <span>Instagram</span>
-                    </a>
-                    <!-- TikTok hidden for now
-                    <a href="#" class="social-link social-tiktok" aria-label="Follow us on TikTok">
-                        <i class='bx bxl-tiktok social-icon'></i>
-                        <span>TikTok</span>
-                    </a>
-                    -->
-                </div>
-            </div>
-            <div class="hero-image">
-                <img src="img/logo_transparent_only.png" alt="Horselegant App Icon" class="main-logo">
-            </div>
-        </section>
-
-
-        <!-- Features Section -->
-        <section class="features-section" id="features">
-            <div class="section-header">
-                <h2>Why Horselegant?</h2>
-                <p>An app designed to make equestrian management feel effortless and joyful.</p>
-            </div>
-            <div class="features-grid">
-                <!-- Horse Profiles -->
-                <div class="feature-card">
-                    <div class="icon-box"><img src="img/feat_profiles.png" alt="Horse Profiles"></div>
-                    <h3>Horse Profiles</h3>
-                    <ul class="feature-list">
-                        <li>
-                            <span class="material-symbols-outlined">id_card</span>
-                            <span>Detailed profiles with breed, age, and gender</span>
-                        </li>
-                        <li>
-                            <span class="material-symbols-outlined">straighten</span>
-                            <span>Track physical stats like weight and height</span>
-                        </li>
-                        <li>
-                            <span class="material-symbols-outlined">settings_suggest</span>
-                            <span>Add custom attributes for individual care needs</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Feeding Management -->
-                <div class="feature-card">
-                    <div class="icon-box"><img src="img/feat_feeding.png" alt="Feeding Management"></div>
-                    <h3>Feeding Management</h3>
-                    <ul class="feature-list">
-                        <li>
-                            <span class="material-symbols-outlined">schedule</span>
-                            <span>Precision timing for daily meals</span>
-                        </li>
-                        <li>
-                            <span class="material-symbols-outlined">restaurant</span>
-                            <span>Track food types, quantities, and frequencies</span>
-                        </li>
-                        <li>
-                            <span class="material-symbols-outlined">notes</span>
-                            <span>Specific notes for each dietary plan</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Health Records -->
-                <div class="feature-card">
-                    <div class="icon-box"><img src="img/feat_health.png" alt="Health Records"></div>
-                    <h3>Health Records</h3>
-                    <ul class="feature-list">
-                        <li>
-                            <span class="material-symbols-outlined">vaccines</span>
-                            <span>Vaccination records with dose tracking</span>
-                        </li>
-                        <li>
-                            <span class="material-symbols-outlined">warning</span>
-                            <span>Manage allergies and health sensitivities</span>
-                        </li>
-                        <li>
-                            <span class="material-symbols-outlined">history</span>
-                            <span>Comprehensive care history for every horse</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Training Log -->
-                <div class="feature-card">
-                    <div class="icon-box"><img src="img/feat_training.png" alt="Training Log"></div>
-                    <h3>Training Log</h3>
-                    <ul class="feature-list">
-                        <li>
-                            <span class="material-symbols-outlined">directions_run</span>
-                            <span>Log rides and sessions: hack, lesson, dressage, jumping, groundwork or trail</span>
-                        </li>
-                        <li>
-                            <span class="material-symbols-outlined">timer</span>
-                            <span>Record duration and notes for every session</span>
-                        </li>
-                        <li>
-                            <span class="material-symbols-outlined">history_edu</span>
-                            <span>Keep your trainer's feedback on what to work on next</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Calendar Overview -->
-                <div class="feature-card">
-                    <div class="icon-box"><img src="img/feat_calendar.png" alt="Calendar Overview"></div>
-                    <h3>Calendar Overview</h3>
-                    <ul class="feature-list">
-                        <li>
-                            <span class="material-symbols-outlined">grid_view</span>
-                            <span>Monthly overview of all care events</span>
-                        </li>
-                        <li>
-                            <span class="material-symbols-outlined">event_available</span>
-                            <span>Manage appointments and tasks in one place</span>
-                        </li>
-                        <li>
-                            <span class="material-symbols-outlined">visibility</span>
-                            <span>Intuitive interface for total schedule control</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Finance Tracking -->
-                <div class="feature-card">
-                    <div class="icon-box"><img src="img/feat_expenses.png" alt="Expense Tracking"></div>
-                    <h3>Expense Tracking</h3>
-                    <ul class="feature-list">
-                        <li>
-                            <span class="material-symbols-outlined">account_balance_wallet</span>
-                            <span>Monitor care costs for each horse</span>
-                        </li>
-                        <li>
-                            <span class="material-symbols-outlined">receipt_long</span>
-                            <span>Track vet, farrier, boarding and other care costs</span>
-                        </li>
-                        <li>
-                            <span class="material-symbols-outlined">analytics</span>
-                            <span>Clear picture of your equestrian finances</span>
-                        </li>
-                    </ul>
+        <section id="screens" data-time="20.5">
+            <div class="copy wide">
+                <h2>The whole app</h2>
+                <p>Every horse has its own page: about, feeding, health, training, breeding, events, tasks, expenses, documents and gallery.</p>
+                <div class="shots" tabindex="0" role="group" aria-label="Screens of the app">
+                    <figure><img src="img/screens/home.webp" width="660" height="1430" loading="lazy" alt="Home with the weather, Horstories and today's agenda"><figcaption>Home</figcaption></figure>
+                    <figure><img src="img/screens/horses.webp" width="660" height="1430" loading="lazy" alt="All horses in one list"><figcaption>Horses</figcaption></figure>
+                    <figure><img src="img/screens/feeding.webp" width="660" height="1430" loading="lazy" alt="Feeding times of one horse"><figcaption>Feeding</figcaption></figure>
+                    <figure><img src="img/screens/health.webp" width="660" height="1430" loading="lazy" alt="Vaccinations, allergies and farrier visits"><figcaption>Health</figcaption></figure>
+                    <figure><img src="img/screens/calendar.webp" width="660" height="1430" loading="lazy" alt="The calendar with today's events"><figcaption>Schedule</figcaption></figure>
+                    <figure><img src="img/screens/breeding.webp" width="660" height="1430" loading="lazy" alt="A pregnancy at day 150 of 340"><figcaption>Breeding</figcaption></figure>
+                    <figure><img src="img/screens/expenses.webp" width="660" height="1430" loading="lazy" alt="Expenses with a total"><figcaption>Expenses</figcaption></figure>
                 </div>
             </div>
         </section>
 
-        <!-- CTA Banner -->
-        <section class="cta-banner">
-            <h2>Ready to Love Horse Management?</h2>
-            <p>Join thousands of equestrians who have fallen in love with managing their horses the elegant way.</p>
-            <div class="cta-group">
-                <a href="https://play.google.com/store/apps/details?id=com.horselegant.app"
-                    class="btn-download btn-primary" target="_blank" rel="noopener">
-                    <img src="img/android.png" alt="Android Icon">
-                    Play Store
-                </a>
-                <a href="https://apps.apple.com/at/app/horselegant/id6760302571"
-                    class="btn-download btn-primary" target="_blank" rel="noopener">
-                    <img src="img/ios.png" alt="iOS Icon">
-                    App Store
-                </a>
-            </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section class="contact-section" id="contact">
-            <div class="section-header">
-                <h2>Contact</h2>
-                <p>Have questions or feedback? We'd love to hear from you.</p>
-            </div>
-            <div class="contact-grid">
-                <div class="contact-card">
-                    <div class="icon-box"><span class="material-symbols-outlined">email</span></div>
-                    <h3>Questions & Feedback</h3>
-                    <p>Questions, support or suggestions? Send us an email and we'll get back to you shortly.</p>
-                    <a href="mailto:halilpamuk24@gmail.com" class="contact-link">halilpamuk24@gmail.com</a>
+        <section id="plans" data-time="21">
+            <div class="copy wide">
+                <h2>Start free</h2>
+                <p>The free app covers up to 3 horses. Premium takes the limits away.</p>
+                <div class="cards">
+                    <div class="plan"><h3><img src="img/app/horse.webp" alt="">Free</h3><ul><li>Up to 3 horses</li><li>20 open tasks and 20 upcoming events</li><li>Feeding, health, breeding, papers and expenses</li><li>Reminders, weather and the laminitis check</li></ul></div>
+                    <div class="plan"><h3><img src="img/app/subscribe.webp" alt="">Premium</h3><ul><li>As many horses as you have</li><li>Tasks and events without a limit</li><li>20 GB of cloud storage</li><li data-from="3.0.0" hidden>Share your stable with your family, groom or vet</li><li>Weekly, monthly or yearly. Cancel any time in your store account</li></ul></div>
                 </div>
             </div>
         </section>
 
-        <!-- Footer -->
-        <footer>
-            <div class="footer-links">
-                <a href="privacy.html">Privacy Policy</a>
-                <a href="terms.html">Terms of Service</a>
-                <a href="#contact">Contact</a>
+        <section id="faq" data-time="21.4">
+            <div class="copy wide">
+                <h2>Good to know</h2>
+                <div class="asks">
+                    <details><summary>Does it work without internet?</summary><p>Yes. Everything is saved on your phone first, so it also works in a stable without signal. Only the weather needs the internet.</p></details>
+                    <details><summary>What happens when I get a new phone?</summary><p>Sign in with the same account and your horses, records and photos come back.</p></details>
+                    <details><summary>Does the laminitis check replace my vet?</summary><p>No. It only looks at the weather: cold nights with sun, frost, heat and rain after a dry spell. Your vet knows your horse.</p></details>
+                    <details><summary>Which languages does the app speak?</summary><p>English, German, French, Spanish, Italian, Dutch, Polish, Portuguese, Russian, Swedish, Turkish and Arabic.</p></details>
+                    <details><summary>How do I delete my account?</summary><p>In the app, open Settings, tap your account and choose Delete Account. That deletes the account and everything stored in the cloud. The records on your phone stay there.</p></details>
+                </div>
             </div>
-            <p class="copyright">&copy; 2026 Horselegant. All rights reserved.</p>
-        </footer>
-    </div>
+        </section>
 
-    <!-- Scroll Reveal Logic -->
-    <script>
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
-                });
-            });
-        });
+        <section id="get" data-time="22">
+            <div class="copy">
+                <h2>Good night, <span data-name>Biscuit</span>.</h2>
+                <p>Tomorrow the hay is due at 7:30 again. Let your phone remember it.</p>
+                <div class="stores">
+                    <a class="store" href="https://apps.apple.com/app/id6760302571"><img src="img/ios2.png" alt=""><span><small>Download on the</small>App Store</span></a>
+                    <a class="store" href="https://play.google.com/store/apps/details?id=com.horselegant.app&amp;referrer=utm_source%3Dwebsite"><img src="img/android.png" alt=""><span><small>Get it on</small>Google Play</span></a>
+                </div>
+                <p class="free">Free for up to 3 horses.</p>
+                <div class="qr"><img src="img/qr.svg" alt="QR code to download Horselegant" width="116" height="116"><span>Point your phone's camera here and the right store opens.</span></div>
+            </div>
+            <footer id="contact">
+                <p><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="mailto:halilpamuk24@gmail.com">Contact</a></p>
+                <p class="social"><a href="https://www.instagram.com/horselegant.app"><img src="img/social/instagram.svg?v=5" width="32" height="32" alt="Instagram"></a><a href="https://www.tiktok.com/@horselegant.app"><img src="img/social/tiktok.svg?v=5" width="32" height="32" alt="TikTok"></a><a href="https://youtube.com/@horselegant"><img src="img/social/youtube.svg?v=5" width="32" height="32" alt="YouTube"></a><a href="https://www.facebook.com/profile.php?id=61572095077241"><img src="img/social/facebook.svg?v=5" width="32" height="32" alt="Facebook"></a><a href="https://x.com/horselegant"><img src="img/social/x.svg?v=5" width="32" height="32" alt="X"></a></p>
+                <p>© 2026 Horselegant</p>
+            </footer>
+        </section>
+    </main>
 
-        // Navbar scroll effect
-        const navbar = document.querySelector('nav.top-nav');
-        let lastScrollY = window.scrollY;
-
-        window.addEventListener('scroll', () => {
-            const currentScrollY = window.scrollY;
-
-            if (currentScrollY > 50) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
-
-            lastScrollY = currentScrollY;
-        });
-
-        // Mobile Navigation Toggle
-        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
-        const mobileNavDrawer = document.getElementById('mobileNavDrawer');
-        const mobileNavClose = document.getElementById('mobileNavClose');
-        const mobileNavOverlay = document.getElementById('mobileNavOverlay');
-
-        // Initialize mobile nav state - ensure it's closed on page load
-        function initializeMobileNav() {
-            mobileNavDrawer.classList.remove('open');
-            mobileNavOverlay.classList.remove('active');
-            document.body.style.overflow = '';
-            console.log('Mobile navigation initialized - closed');
-        }
-
-        // Run initialization when DOM is ready
-        document.addEventListener('DOMContentLoaded', initializeMobileNav);
-
-        // Also run immediately in case DOM is already loaded
-        initializeMobileNav();
-
-        function openMobileNav() {
-            console.log('Opening mobile navigation');
-            mobileNavDrawer.classList.add('open');
-            mobileNavOverlay.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeMobileNav() {
-            console.log('Closing mobile navigation');
-            mobileNavDrawer.classList.remove('open');
-            mobileNavOverlay.classList.remove('active');
-            document.body.style.overflow = '';
-        }
-
-        mobileMenuToggle.addEventListener('click', openMobileNav);
-        mobileNavClose.addEventListener('click', closeMobileNav);
-        mobileNavOverlay.addEventListener('click', closeMobileNav);
-
-        // Close mobile nav when clicking on nav links
-        document.querySelectorAll('.mobile-nav-item').forEach(link => {
-            link.addEventListener('click', () => {
-                setTimeout(closeMobileNav, 300); // Small delay to allow navigation
-            });
-        });
-
-        // Close mobile nav on escape key
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && mobileNavDrawer.classList.contains('open')) {
-                closeMobileNav();
-            }
-        });
-    </script>
+    <script src="js/words/en.js?v=8"></script>
+    <script src="js/horse_shape.js?v=8"></script>
+    <script src="js/horse.js?v=8"></script>
+    <script src="js/sound.js?v=8"></script>
+    <script src="js/phone.js?v=8"></script>
+    <script src="js/home.js?v=8"></script>
 </body>
 
 </html>
