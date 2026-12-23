@@ -82,11 +82,11 @@
     function measure() {
         VW = root.clientWidth; VH = world.clientHeight || window.innerHeight; small = VW <= 820 && !(VW >= 600 && VH <= 500); SH = stage.clientHeight || VH;
         D = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(5200000 / (VW * VH)));
-        cv.width = VW * D; cv.height = VH * D; W.base = VH * (small ? 0.17 : 0.24); W.ground = W.base;
+        cv.width = VW * D; cv.height = VH * D; W.base = small ? VH - SH * 0.76 : VH * 0.24; W.ground = W.base; if (small) root.style.setProperty('--ground', W.base + 'px'); else root.style.removeProperty('--ground');
         stars.width = VW; stars.height = VH; var c = stars.getContext('2d');
         for (var i = 0; i < 170; i++) { c.globalAlpha = 0.35 + rnd(i + 90) * 0.65; c.fillStyle = '#fff'; c.beginPath(); c.arc(rnd(i) * VW, Math.pow(rnd(i + 50), 1.3) * VH * 0.8, 0.6 + rnd(i + 70) * 1.3, 0, TAU); c.fill(); }
         fit(); var words = document.createRange(); words.selectNodeContents($('.hero h1')); W.head = words.getBoundingClientRect().right; W.room = Math.max(96, footer.getBoundingClientRect().top - $('#get .copy').getBoundingClientRect().bottom - 14); W.yardX = yard.offsetLeft; W.yardW = yard.offsetWidth;
-        var L = SH * (small ? 0.72 : 0.8), top = tour.offsetTop, lead = small ? SH * 0.12 : SH; tour.style.height = lead + L * (stops.length - 0.5) + SH + 'px';
+        var L = SH * (small ? 0.72 : 0.8), top = tour.offsetTop, lead = small ? SH * 0.68 : SH; tour.style.height = lead + L * (stops.length - 0.5) + SH + 'px';
         marks = [{ id: 'top', y: 0, t: 6.5, hold: 0 }];
         stops.forEach(function (s, i) { marks.push({ id: s.dataset.stop, y: top + lead + i * L, t: +s.dataset.time, hold: L * 0.24, step: L }); });
         $$('main > section:not(.hero)').forEach(function (s) { marks.push({ id: s.id, y: s.offsetTop + Math.min(0, (s.offsetHeight - VH) / 2), t: +s.dataset.time, hold: Math.max(0, s.offsetHeight - VH) }); });
@@ -94,14 +94,18 @@
         marks.forEach(function (m, i) { at[m.id] = i; });
     }
     // The phone is as large as the window allows. A low window shows less of the screen instead of a tiny one.
+    var grown = -1;
     function fit() {
         var tall = 0; stops.forEach(function (s) { tall = Math.max(tall, s.offsetHeight); });
-        var wide = small ? 375 : 390, top = small ? caps.offsetTop + tall + 14 : 92, room = SH - top - (small ? 16 : 30), k = small ? Math.min(430, VW - 30) / wide : clamp(room / 844, VH <= 500 ? 0.72 : 0.8, 1), h = clamp(room / k, 440, 844);
-        if (small && h * k < room - 60) top += (room - h * k) / 2;
-        var w = wide * k, side = parseFloat(getComputedStyle(caps).left), x = small ? (VW - w > 240 ? VW - w - 34 : (VW - w) / 2) : VW - side - w - (VW > 1240 ? 34 : 6);
+        // on a small screen the words are on top, the phone stands on the right and leaves him the left side
+        var wide = small ? 375 : 390, top = small ? caps.offsetTop + tall + 12 : 92, room = SH - top - (small ? 22 : 30), k = small ? clamp(Math.min(room / 760, VW * 0.67 / wide), 0.6, 1.15) : clamp(room / 844, VH <= 500 ? 0.72 : 0.8, 1), h = clamp(room / k, small ? 600 : 440, 844);
+        if (small && h * k < room) top += (room - h * k) * 0.7;
+        var w = wide * k, side = parseFloat(getComputedStyle(caps).left), x = small ? VW - w - (VW < 600 ? 14 : 34) : VW - side - w - (VW > 1240 ? 34 : 6);
         hold.style.cssText = 'width:' + w + 'px;height:' + h * k + 'px;left:' + x + 'px;top:' + (small ? top : top + (room - h * k) / 2) + 'px;--rad:' + 52 * k + 'px';
         phone.style.width = wide + 'px'; phone.style.height = h + 'px'; phone.style.transform = 'scale(' + k + ')'; phone.classList.toggle('low', h < 690);
-        root.style.setProperty('--peek', top + 84 + 'px'); H.box = [x, w]; H.mid = small && VW - w > 240; // on a tablet there is room for him beside the phone
+        H.box = [x, w]; H.mid = small && VW >= 600; grown = -1;
+        // at the start the whole phone fits under the store buttons, scrolling lets it grow
+        W.shop = $('.hero .stores').getBoundingClientRect().bottom + window.scrollY; W.first = clamp((top + h * k - W.shop - 24) / (h * k), 0.4, 0.82);
     }
     // Where on the page we are: 0 at the top, 1 at the first stop, and so on. Each stop lasts a while.
     function place() {
@@ -191,9 +195,12 @@
     }
 
     var sayTimer;
-    // On a phone his head looks over the top of the app and the words next to it are taken; there he keeps quiet.
-    function quiet() { if (H.mid) return here > stops.length && marks[here].id !== 'get'; return small && marks[here].step !== undefined || small && here > 0 && marks[here].id !== 'get'; }
-    function say(text, ms) { if (quiet()) return; bubble.textContent = text; bubble.classList.add('show'); clearTimeout(sayTimer); sayTimer = setTimeout(function () { bubble.classList.remove('show'); }, ms || 2600); }
+    // After the demo a small screen belongs to the words; there he keeps quiet.
+    function quiet() { return small && here > stops.length && marks[here].id !== 'get'; }
+    function say(text, ms) { if (quiet()) return; bubble.textContent = text; bubble.style.width = bubble.style.maxWidth = '';
+        // next to the phone the bubble is as wide as his side of the meadow, and no wider than its longest line
+        if (small && here <= stops.length) { bubble.style.maxWidth = Math.min(300, (here ? H.box[0] : VW - 14 - H.box[1] * W.first) - 16) + 'px'; var line = document.createRange(); line.selectNodeContents(bubble); bubble.style.width = Math.ceil(line.getBoundingClientRect().width / (bubble.getBoundingClientRect().width / bubble.offsetWidth)) + (VW < 600 ? 30 : 38) + 'px'; if (bubble.offsetHeight > 122 || bubble.scrollWidth > bubble.clientWidth) return; } // too narrow for that many words: then he keeps it to himself
+        bubble.classList.add('show'); clearTimeout(sayTimer); sayTimer = setTimeout(function () { bubble.classList.remove('show'); }, ms || 2600); }
 
     // ------------------------------------------------------------- every frame
     var last = 0, snoreAt = 0, snores = 0, lastSpot = -1;
@@ -203,7 +210,8 @@
         spot = place(); var i = Math.floor(spot), n = marks.length - 1, t = lerp(marks[i].t, marks[Math.min(i + 1, n)].t, spot - i), near = Math.round(spot); if (near !== here) arrive(near);
         var k = 1 - Math.exp(-dt * 4), id = marks[here].id, m0 = marks[here];
         if (!here) Phone.roll(0); else if (m0.step) Phone.roll(ease((window.scrollY - m0.y - m0.step * 0.05) / (m0.step * 0.36)));
-        if (!small) { var fade = clamp(1.25 - window.scrollY / (SH * 0.42), 0, 1); heroCopy.style.opacity = fade; heroCopy.style.visibility = fade ? '' : 'hidden'; } else heroCopy.style.cssText = '';
+        var fade = small ? clamp(1.7 - spot * 3.4, 0, 1) : clamp(1.25 - window.scrollY / (SH * 0.42), 0, 1); heroCopy.style.opacity = fade; heroCopy.style.visibility = fade ? '' : 'hidden';
+        var size = small ? lerp(W.first, 1, clamp(spot, 0, 1)) : 1; if (size !== grown) { grown = size; hold.style.transform = size < 1 ? 'scale(' + size + ')' : ''; }
         var L = lightAt(t), light = L[6].map(function (v) { return v / 255; });
         paintSky(L, t);
 
@@ -211,17 +219,16 @@
         var bars = small && id === 'get' ? Math.max(0, VH - window.innerHeight) : 0;
         W.ground = lerp(W.ground, small && id === 'get' ? Math.max(W.base, footer.offsetHeight + VH * 0.08) + bars : W.base, k); W.plain = lerp(W.plain || 0, small && H.gone && id !== 'get' ? 1 : 0, k); yard.style.opacity = 1 - W.plain; // no barn and no fence behind words var span = VW + W.yardW + 120, yx = ((W.yardX - W.run * 0.66 + W.yardW + 60) % span + span) % span - W.yardW - 60; yard.style.transform = 'translate(' + (yx - W.yardX) + 'px,' + (W.base - W.ground) + 'px)'; // what is far away goes by more slowly
         hills.forEach(function (e, i) { var wide = VW * 1.08; e.style.transform = 'translateX(' + -((W.run * (i ? 0.26 : 0.1)) % wide + wide) % wide + 'px)'; });
-        // where he stands: next to the phone, on a small screen behind it with his head over the top, later beside the page
-        var edge = hold.getBoundingClientRect().top, inTour = here <= stops.length, ground = VH - (small && id === 'get' ? Math.min(W.ground * 0.8, footer.offsetHeight + 4 + bars) : W.ground * (small ? 0.36 : 0.4)), hh, hx;
-        if (H.mid) { hh = Math.min(VH * 0.32, H.box[0] * 1.32); hx = inTour ? VH < 500 ? lerp(VW * 0.6, H.box[0] * 0.5 + 4, ease(spot * 1.4)) : H.box[0] * 0.5 + 4 : id === 'get' ? VW * 0.5 : VW + hh; }
-        else if (small) {
-            var up = ease((spot - 0.2) / 0.7); hh = inTour ? lerp(clamp(VH * 0.36, 190, 300), clamp((edge > 0 ? hold.offsetTop - 66 : 100) / 0.42, 190, 262), up) : Math.min(VH * 0.27, W.room); hx = inTour ? lerp(VW * 0.5, VW - 20 - hh * 0.33, up) : VW * 0.5;
+        // where he stands: next to the phone, later beside the page
+        var inTour = here <= stops.length, ground = VH - (small && id === 'get' ? Math.min(W.ground * 0.8, footer.offsetHeight + 4 + bars) : small ? VH - SH + Math.max(38, SH * 0.058) : W.ground * 0.4), hh, hx;
+        if (small) { // his side of the meadow is what the phone leaves free
+            var free = H.box[0] + H.box[1] * (1 - size) - 8; hh = inTour ? Math.min(free * 1.56, lerp(clamp(ground - W.shop - (VW < 600 ? 72 : 96), 110, SH * 0.42), SH * 0.36, clamp(spot, 0, 1))) : id === 'get' ? Math.min(VH * 0.27, W.room) : H.h; hx = inTour ? free * 0.5 - hh * 0.035 : id === 'get' ? VW * 0.5 : VW + hh;
         } else { hh = Math.min(VH * (here ? 0.5 : 0.54), VW * 0.3, (H.box[0] - 60) * 0.62); hx = inTour ? Math.min(VW * 0.475, H.box[0] - hh * 0.4 - 24) : lerp(Math.max(hh * 0.4, VW * 0.17), VW * 0.6, clamp(spot - marks.length + 2, 0, 1)); if (!inTour) hh = Math.min(VH * 0.52, VW * 0.27); if (VH < 500 && inTour) { hh = Math.min(hh, VH * (VW < 800 ? 0.38 : 0.44)); hx = H.box[0] - hh * 0.42; } }
         if (!H.h) { H.h = hh; H.x = hx; lastSpot = spot; } var wasX = H.x;
         H.h = lerp(H.h, hh, k * 1.2); H.x = lerp(H.x, hx, k * 1.2); H.y = ground;
-        if (H.mid && !H.gone) { if (H.x > VW + hh * 0.6 && !inTour) H.gone = true; }
-        else if (small && !H.gone) { H.y = Math.min(ground, edge + H.h * 0.6); if (H.y < -20) H.gone = true; }
-        if (small && H.gone) { if (inTour && (H.mid || edge > -H.h * 0.7)) { H.gone = false; H.enter = 0; if (H.mid) H.x = -H.h * 0.5; } else if (id !== 'get') H.enter = (VW * 0.5 + H.h * 0.5) / H.h; }
+        // after the demo he walks off to the right, and is back when somebody returns to it
+        if (small && !H.gone && !inTour && H.x > VW + hh * 0.6) H.gone = true;
+        if (small && H.gone) { if (inTour) { H.gone = false; H.enter = 0; H.x = -H.h * 0.5; } else if (id !== 'get') H.enter = (VW * 0.5 + H.h * 0.5) / H.h; }
         // Scrolling is a walk through the day: he takes real steps, at his own pace, and the meadow goes by under him.
         var step = 0; if (!calm) { H.left = Math.min(H.left + Math.abs(spot - lastSpot) * 0.36, Math.max(H.left, 0.22)); if (H.gone && id === 'get' && H.enter > 0) H.left = Math.max(H.left, H.enter); step = Horse.pace(H, dt, H.enter > 0.1 ? 0.3 : 0.167, 0.24); } lastSpot = spot;
         if (H.gone && id === 'get') H.enter = calm ? 0 : Math.max(0, H.enter - step); var X = H.x; if (H.gone) { H.x -= H.enter * H.h; }
@@ -234,7 +241,7 @@
         var asleep = id === 'get' && !me.moving(); H.sleep = lerp(H.sleep, asleep ? 1 : 0, k * 0.7); H.air += dt * (1.9 - H.sleep * 0.7); // counted up, so a slower breath never jumps
         var tx = Math.sin(time * 0.4) * 0.35 + Math.sin(time * 0.93) * 0.2, ty = Math.sin(time * 0.53) * 0.25; H.glance = Math.max(0, H.glance - dt);
         if (pointer && time - pointer[2] < 6) { var m = mouth(); tx = clamp((pointer[0] - m[0]) / (VW * 0.32), -1, 1); ty = clamp((pointer[1] - m[1]) / (VH * 0.42), -1, 1); }
-        if (H.glance > 0) { tx = small ? -0.4 : 0.9; ty = small ? 0.9 : -0.1; }
+        if (H.glance > 0) { tx = 0.9; ty = -0.1; }
         H.turn = lerp(H.turn, tx * (1 - H.sleep), k * 1.3); H.nod = lerp(H.nod, ty * (1 - H.sleep), k * 1.3);
         H.nextBlink -= dt; if (H.nextBlink < 0) H.nextBlink = 1.6 + Math.random() * 3.4; var bl = H.nextBlink < 0.18 ? Math.sin(H.nextBlink / 0.18 * Math.PI) : 0;
         H.happy = Math.max(0, (H.happy || 0) - dt); var bliss = Math.max(ease(H.sleep * 1.3), H.happy > 0 ? ease(H.happy * 5) : 0, ease(H.soft * 1.6)); H.blink = Math.max(bl, bliss);
@@ -254,7 +261,7 @@
         shadow(H.x, H.y + 2, H.h * 0.24 * (1 - hop * 3)); Horse.stamp(g, horse.coat, p, H.x, H.y, H.h, light);
         if (baby.on) {
             // the foal canters in from the left and stops beside him; on a walk it keeps up with quicker steps
-            var bh = H.h * (small && !H.mid && !H.gone ? 0.44 : 0.5), by = small && !H.mid && !H.gone ? Math.min(ground, edge + bh * 0.52) : H.y + H.h * 0.05, bx = H.x - H.h * (small && !H.mid && !H.gone ? 0.5 : 0.36); if (H.gone) bx = H.x + H.h * 0.36;
+            var bh = H.h * (small && VW < 600 ? 0.45 : 0.5), by = H.y + H.h * 0.05, bx = H.x - H.h * 0.36; if (H.gone) bx = H.x + H.h * 0.36; else if (small) bx = Math.max(bx, bh * 0.36);
             if (!baby.me) { baby.me = new Horse.Mover(); if (!calm) { baby.me.fast = 1; baby.v = 1.5; baby.left = (bx + bh * 0.6) / bh; } }
             if (!calm) { var trot = Horse.pace(baby, dt, 1.5, 0.85), beside = step * H.h * 1.13 / bh; baby.me.go(dt, trot + beside, baby.left + H.left * H.h * 1.13 / bh); }
             bx -= baby.left * bh; var skip = calm || baby.me.moving() ? 0 : Math.max(0, Math.sin(time * 1.1) - 0.86) * Math.abs(Math.sin(time * 8)) * 0.7 * (1 - H.sleep), b = Horse.hop(baby.me.pose(), skip * Horse.h), idle = 1 - ease(baby.me.fast);
@@ -265,10 +272,10 @@
         meadow(L, time, false); drawBits(dt);
         if (!calm && H.sleep > 0.9 && time > snoreAt) { snoreAt = time + 1.3; if (snores++ % 2 === 0) play('breath'); bit({ t: 0, life: 2.8, x: mouth()[0] + 10, y: mouth()[1] - H.h * 0.12, vx: 20, vy: -34, g: 0, s: 18 + Math.random() * 16, k: 'z', c: '#fff' }); }
         var pw = H.h * 0.52, ph = H.h * 0.86; pet.style.cssText = 'width:' + pw + 'px;height:' + ph + 'px;transform:translate(' + (H.x - pw / 2) + 'px,' + (H.y - ph) + 'px)' + (small && H.gone && id !== 'get' ? ';display:none' : '');
-        if (bubble.classList.contains('show') && quiet()) bubble.classList.remove('show');
+        if (bubble.classList.contains('show') && (quiet() || small && here === 0 && spot > 0.12)) bubble.classList.remove('show');
         // never over the store buttons: without room for a word he says nothing
         if (small && here === 0 && bubble.classList.contains('show') && H.y - H.h * 0.985 - bubble.offsetHeight - 10 < $('.hero .stores').getBoundingClientRect().bottom) bubble.classList.remove('show');
-        var bx0 = H.x + H.h * 0.03 + H.turn * 8, bw = bubble.offsetWidth / 2; if (!small && inTour) bx0 = Math.min(here === 0 ? Math.max(bx0, W.head + bw + 10) : bx0, H.box[0] - bw - 16); else bx0 = clamp(bx0, bw + 10, VW - bw - 10);
+        var bx0 = H.x + H.h * 0.03 + H.turn * 8, bw = bubble.offsetWidth / 2; if (!small && inTour) bx0 = Math.min(here === 0 ? Math.max(bx0, W.head + bw + 10) : bx0, H.box[0] - bw - 16); else bx0 = clamp(bx0, bw + 8, Math.max(bw + 8, (small && inTour ? free - 6 : VW - 10) - bw));
         bubble.style.transform = 'translate(' + bx0 + 'px,' + Math.max(136, H.y - H.h * 0.985 - Math.sin(H.hop * Math.PI) * H.h * 0.1) + 'px) translate(-50%,-100%)';
         if (H.gone) H.x = X;
     }
