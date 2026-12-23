@@ -34,6 +34,7 @@
     var picked = null; try { picked = sessionStorage.getItem('sheikhify-theme'); } catch (e) {}
     var first = picked === 'day' || picked === 'night' ? picked : look(now());
     root.dataset.theme = first;
+    var at = now(); root.dataset.moment = look(at) === first ? at : first === 'day' ? 'dhuhr' : 'isha'; // site.js keeps it up to date
     document.querySelector('meta[name=theme-color]').content = first === 'day' ? '#95d4ef' : '#12204b';
     root.classList.add('js');
 })();

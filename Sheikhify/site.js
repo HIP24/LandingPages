@@ -18,7 +18,7 @@
         var look = root.dataset.theme === 'day' ? 'day' : 'night', now = Now.now();
         var at = pulled || (Now.look(now) === look ? now : look === 'day' ? 'dhuhr' : 'isha');
         if (at === shown) return;
-        shown = at;
+        shown = root.dataset.moment = at; // the chat to try out takes its colours from it (style.css)
         document.querySelectorAll('.app-time').forEach(function (e) { e.textContent = NAMES[at]; });
         document.querySelectorAll('img[data-app]').forEach(function (img) {
             var src = 'img/app/' + img.dataset.app + '_' + at + '.webp', box = img.getBoundingClientRect();

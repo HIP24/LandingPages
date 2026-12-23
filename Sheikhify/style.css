@@ -199,10 +199,12 @@ img {
     transition: transform 0.35s var(--ease), background 0.3s, border-color 0.3s;
 }
 
-.glass-control:hover {
-    background: rgba(var(--tint), 0.45);
-    border-color: var(--rim-bright);
-    transform: translateY(-2px);
+@media (hover: hover) {
+    .glass-control:where(:not([aria-pressed='true'])):hover {
+        background: rgba(var(--tint), 0.45);
+        border-color: var(--rim-bright);
+        transform: translateY(-2px);
+    }
 }
 
 .glass-control:active {
@@ -259,10 +261,16 @@ img {
     transition: background 0.25s, color 0.25s;
 }
 
-.nav-links a:hover,
 .nav-links a[aria-current='page'] {
     color: var(--text);
     background: rgba(255, 255, 255, 0.08);
+}
+
+@media (hover: hover) {
+    .nav-links a:hover {
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.08);
+    }
 }
 
 .nav-links .nav-get {
@@ -271,8 +279,10 @@ img {
     font-weight: 600;
 }
 
-.nav-links .nav-get:hover {
-    background: #2862cb;
+@media (hover: hover) {
+    .nav-links .nav-get:hover {
+        background: #2862cb;
+    }
 }
 
 /* Hero: the app's scene, moving, drawn far out to both sides. --s is one
@@ -579,8 +589,9 @@ section {
     color: var(--text-soft);
 }
 
+/* Get the app shows the whole card, its title included. */
 #download {
-    scroll-margin-top: 120px;
+    scroll-margin-top: 290px;
 }
 
 /* Sections jumped to from the bar start below it. */
@@ -616,8 +627,10 @@ footer {
     font-size: 0.92rem;
 }
 
-.footer-links a:hover {
-    color: var(--text);
+@media (hover: hover) {
+    .footer-links a:hover {
+        color: var(--text);
+    }
 }
 
 /* Legal pages: one glass pane to read on. */
@@ -957,13 +970,20 @@ body::before {
     background: linear-gradient(160deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 40%);
 }
 
-:root[data-theme='day'] .glass-control:hover {
-    background: rgba(255, 255, 255, 0.72);
+@media (hover: hover) {
+    :root[data-theme='day'] .glass-control:where(:not([aria-pressed='true'])):hover {
+        background: rgba(255, 255, 255, 0.72);
+    }
 }
 
-:root[data-theme='day'] .nav-links a:hover,
 :root[data-theme='day'] .nav-links a[aria-current='page'] {
     background: rgba(15, 29, 58, 0.07);
+}
+
+@media (hover: hover) {
+    :root[data-theme='day'] .nav-links a:hover {
+        background: rgba(15, 29, 58, 0.07);
+    }
 }
 
 :root[data-theme='day'] .nav-links .nav-get {
@@ -1390,8 +1410,10 @@ h3 {
     }
 }
 
-.talk-go:hover {
-    scale: 1.05;
+@media (hover: hover) {
+    .talk-go:hover {
+        scale: 1.05;
+    }
 }
 
 .in-talk .talk-go {
@@ -1600,9 +1622,53 @@ h3 {
     height: 620px;
     margin: 14px;
     border-radius: 30px;
-    background: linear-gradient(180deg, #0a1433, #242c58);
+    background: linear-gradient(180deg, var(--room));
     overflow: hidden;
-    color: #fff;
+    color: var(--ink);
+
+    /* The app's own colours at Isha; the other times of day follow. */
+    --room: #0a1433, #242c58;
+    --ink: #fff;
+    --ink-soft: #cdd6eb;
+    --line: rgba(255, 255, 255, 0.1);
+    --bubble: rgba(255, 255, 255, 0.1);
+    --chosen: rgba(255, 255, 255, 0.16);
+    --field: rgba(255, 255, 255, 0.08);
+    --field-rim: rgba(255, 255, 255, 0.28);
+}
+
+:root[data-moment='fajr'] .chat-room {
+    --room: #0d1d3a, #323d52 22%, #5b5e6d 42%, #766d72 62%, #916452;
+}
+
+:root[data-moment='maghrib'] .chat-room {
+    --room: #112640, #364149 22%, #5e5f52 42%, #726450 62%, #703d33;
+}
+
+:root:is([data-moment='sunrise'], [data-moment='dhuhr'], [data-moment='asr'], [data-moment='sunset']) .chat-room {
+    --ink: #0f1a33;
+    --ink-soft: #3c4867;
+    --line: rgba(15, 26, 51, 0.12);
+    --bubble: rgba(255, 255, 255, 0.42);
+    --chosen: rgba(255, 255, 255, 0.62);
+    --field: rgba(255, 255, 255, 0.36);
+    --field-rim: rgba(15, 26, 51, 0.2);
+}
+
+:root[data-moment='sunrise'] .chat-room {
+    --room: #bcdcf1, #d0dcec 22%, #ece0e4 42%, #f5dde0 62%, #fedacb;
+}
+
+:root[data-moment='dhuhr'] .chat-room {
+    --room: #afdff3, #c0e5f1 42%, #d9eceb;
+}
+
+:root[data-moment='asr'] .chat-room {
+    --room: #b2ddf1, #cee7ec 42%, #dde9e5 62%, #fde6ca;
+}
+
+:root[data-moment='sunset'] .chat-room {
+    --room: #abbcde, #c5c0cf 22%, #e4c7bf 42%, #f5c5b1 62%, #febb9d;
 }
 
 .chat-room .langs {
@@ -1612,7 +1678,7 @@ h3 {
     padding: 14px 14px 12px;
     overflow-x: auto;
     scrollbar-width: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid var(--line);
 }
 
 .chat-room .langs::-webkit-scrollbar {
@@ -1625,7 +1691,7 @@ h3 {
     border-color: transparent;
     background: none;
     box-shadow: none;
-    color: #cdd6eb;
+    color: var(--ink-soft);
     font-size: 0.92rem;
 }
 
@@ -1633,9 +1699,13 @@ h3 {
     display: none;
 }
 
+:root[data-theme] .chat-room .chip {
+    box-shadow: none;
+}
+
 .chat-room .chip[aria-pressed='true'] {
-    background: rgba(255, 255, 255, 0.16);
-    color: #fff;
+    background: var(--chosen);
+    color: var(--ink);
 }
 
 .chat-log {
@@ -1668,8 +1738,8 @@ h3 {
     border-radius: 22px;
     font-size: 1.02rem;
     line-height: 1.5;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.09);
+    background: var(--bubble);
+    border: 1px solid var(--line);
     min-height: 50px;
 }
 
@@ -1680,6 +1750,7 @@ h3 {
 
 .msg.mine p {
     background: #2040a8;
+    color: #fff;
 }
 
 .dots {
@@ -1692,7 +1763,7 @@ h3 {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #cdd6eb;
+    background: var(--ink-soft);
     animation: dot 1.1s ease-in-out infinite;
 }
 
@@ -1723,10 +1794,10 @@ h3 {
     justify-content: space-between;
     margin: 0 12px 12px;
     padding: 8px 8px 8px 22px;
-    border: 1px solid rgba(255, 255, 255, 0.28);
+    border: 1px solid var(--field-rim);
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.08);
-    color: #b8c3e0;
+    background: var(--field);
+    color: var(--ink-soft);
     text-decoration: none;
 }
 
@@ -1997,8 +2068,10 @@ h3 {
     transition: background 0.25s;
 }
 
-.city-pick:hover {
-    background: rgba(255, 255, 255, 0.24);
+@media (hover: hover) {
+    .city-pick:hover {
+        background: rgba(255, 255, 255, 0.24);
+    }
 }
 
 .city-pick svg {
@@ -2017,8 +2090,10 @@ h3 {
     color: #1c1503;
 }
 
-.adhan:hover {
-    background: #e8b659;
+@media (hover: hover) {
+    .adhan:hover {
+        background: #e8b659;
+    }
 }
 
 .slide-top {
@@ -2167,9 +2242,14 @@ h3 {
     cursor: pointer;
 }
 
-.city-box li button:hover,
 .city-box li button:focus-visible {
     background: rgba(255, 255, 255, 0.13);
+}
+
+@media (hover: hover) {
+    .city-box li button:hover {
+        background: rgba(255, 255, 255, 0.13);
+    }
 }
 
 .city-box li small {
@@ -2286,8 +2366,10 @@ h3 {
     width: 24px;
 }
 
-.mark:hover {
-    transform: scale(1.08);
+@media (hover: hover) {
+    .mark:hover {
+        transform: scale(1.08);
+    }
 }
 
 .mark[aria-pressed='true'] {
@@ -2310,8 +2392,10 @@ h3 {
     transition: background 0.25s;
 }
 
-.ask-verse:hover {
-    background: #2a4cbd;
+@media (hover: hover) {
+    .ask-verse:hover {
+        background: #2a4cbd;
+    }
 }
 
 .ask-verse img {
@@ -2458,6 +2542,25 @@ h3 {
     color: #fff;
     font-weight: 600;
     text-decoration: none;
+}
+
+:root[data-theme='day'] .ask-sheet {
+    background: #f3f9fd;
+    color: var(--text);
+    box-shadow: 0 -16px 50px rgba(30, 70, 120, 0.22);
+}
+
+:root[data-theme='day'] .sheet-close {
+    background: rgba(15, 29, 58, 0.08);
+    color: var(--text);
+}
+
+:root[data-theme='day'] .sheet-q {
+    color: #fff;
+}
+
+:root[data-theme='day'] .sheet-a {
+    color: var(--text-soft);
 }
 
 .settings {
@@ -2802,6 +2905,12 @@ h3 {
         padding: 4px 22px;
         overflow-x: auto;
         scrollbar-width: none;
+    }
+
+    /* A wide shadow would be cut off at the row's edge and show as a grey band. */
+    :root[data-theme] .ask,
+    :root[data-theme] .talk-part .chip {
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 1px 3px rgba(2, 6, 23, 0.12);
     }
 
     .asks li {
