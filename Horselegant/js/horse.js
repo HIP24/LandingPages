@@ -16,7 +16,7 @@ window.Horse = (function () {
         grey: { coat: [214, 216, 221], coatS: [174, 178, 189], mane: [140, 144, 155], maneD: [110, 114, 126] },
         palomino: { coat: [234, 181, 100], coatS: [203, 144, 70], mane: [250, 233, 198], maneD: [228, 203, 156] }
     };
-    var FIXED = { ink: [38, 12, 4], ear: [160, 65, 50], blaze: [254, 242, 225], blazeS: [222, 198, 168], muz: [241, 172, 146], hoof: [115, 82, 46], hoofS: [80, 51, 25] };
+    var FIXED = { ink: [38, 12, 4], ear: [160, 65, 50], blaze: [254, 242, 225], blazeS: [222, 198, 168], muz: [241, 172, 146], hoof: [115, 82, 46], hoofS: [80, 51, 25], lip: [104, 46, 26] };
 
     // ------------------------------------------------------------- the outlines
     // How strongly each part holds a spot of the drawing, 0 to 1.
@@ -46,6 +46,8 @@ window.Horse = (function () {
         far: oval(494, 277.5, 15, 31.5), farLash: shape([503, 249, 510, 255, 520.5, 251.5, 519, 256.5, 511, 261.5, 504, 260]), farGlint: oval(496.5, 267.5, 4.9, 7.6),
         nearShut: curve([304, 283], [336, 318], [367, 284]), farShut: curve([481, 283], [488, 301], [503, 294]), lashes: [[[303, 290], [295, 294.5]], [[315, 298.5], [307, 306]]],
         nearBrow: shape([325, 811, 336, 789, 370, 758, 420, 747, 470, 755, 498, 783, 497, 797, 482, 801, 455, 788, 420, 783, 380, 792, 346, 808, 331, 817], 230, 30, 0.25),
+        // from the logo: the line over the nose, and the fold under the far eye
+        lip: [[402, 389], [403, 378], [408, 366], [416, 357], [428, 350], [443, 345.5], [461, 343.5], [482, 344.5], [499, 349]], fold: [[485.5, 309], [488, 320], [493, 332], [500.5, 343]],
         farBrow: shape([990, 768, 1005, 745, 1030, 733, 1062, 732, 1085, 742, 1085, 762, 1060, 759, 1035, 758, 1010, 765, 998, 775], 230, 30, 0.25)
     };
 
@@ -157,7 +159,7 @@ window.Horse = (function () {
     // A little jump on the spot, up in pixels of the drawing.
     function hop(p, up) { p.rise += up; p.feet.forEach(function (f, n) { f.y -= up * 0.92; f.a += up * (n > 1 ? 0.3 : 0.2); }); return p; }
     // The far foreleg lifted, as in the app's picture. much: 0 to 1, dig: a scrape forward and back.
-    function lift(p, much, dig) { var f = p.feet[3]; f.x = mix(f.x, HOME[3] - 8 + dig * 34, much); f.y = mix(f.y, SOLE[3] - 97 - dig * 8, much); f.a = mix(f.a, 34 - dig * 22, much); return p; }
+    function lift(p, much, dig) { var f = p.feet[3]; f.x = mix(f.x, HOME[3] - 8 + dig * 34, much); f.y = mix(f.y, SOLE[3] - 97 - dig * 8, much); f.a = mix(f.a, 34 - dig * 22, much); f.stiff *= 1 - much; f.firm *= 1 - much; return p; }
 
     // ------------------------------------------------------------- drawing
     function stamp(ctx, coatName, p, x, y, height, light) {
@@ -186,7 +188,7 @@ window.Horse = (function () {
         function fill(name, paths, how) { ctx.fillStyle = col(name); ctx.beginPath(); paths.forEach(function (pts) { for (var i = 0; i < pts.length; i++) { var q = how(pts[i].x, pts[i].y, pts[i].w); if (i) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); } ctx.closePath(); }); ctx.fill('evenodd'); }
         function put(name, pts) { ctx.fillStyle = col(name); line(pts); ctx.closePath(); ctx.fill(); }
         function line(pts) { ctx.beginPath(); pts.forEach(function (q, i) { q = bend(q[0], q[1], weigh(q[0], q[1])); if (i) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); }); }
-        function pen(pts, w) { ctx.strokeStyle = col('ink'); ctx.lineWidth = w; line(pts); ctx.stroke(); }
+        function pen(pts, w, name) { ctx.strokeStyle = col(name || 'ink'); ctx.lineWidth = w; line(pts); ctx.stroke(); }
 
         // hip, knee or hock, fetlock: two bones. The knee points forward, the hock back.
         function leg(n) {
@@ -221,6 +223,7 @@ window.Horse = (function () {
         ctx.save(); ctx.translate(x - W / 2 * k, y - GROUND * k); ctx.scale(k, k); ctx.lineCap = 'round';
         leg(1); leg(3); TAIL.forEach(function (l) { fill(l[0], l[1], tailBend); });
         TRUNK.forEach(function (l) { fill(l[0], l[1], bend); });
+        put('blaze', oval(458, 341, 9, 5)); pen(FACE.lip, 4.2, 'lip'); pen(FACE.fold, 3.6);
         var o = 1 - clamp(p.blink || 0, 0, 1), up = (p.brow || 0) * -6; if (o > 0.16) put('ink', FACE.farLash.map(function (q) { return [q[0], 262 + (q[1] - 262) * o]; }));
         eye(FACE.near, FACE.nearGlint, FACE.nearShut, o, 300); eye(FACE.far, FACE.farGlint, FACE.farShut, o, 288); if (o <= 0.16) FACE.lashes.forEach(function (l) { pen(l, 5.5); });
         [FACE.nearBrow, FACE.farBrow].forEach(function (b) { put('ink', b.map(function (q) { return [q[0], q[1] + up]; })); });

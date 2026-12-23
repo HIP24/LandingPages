@@ -11,11 +11,10 @@
     var clamp = function (x, a, b) { return Math.max(a, Math.min(b, x)); }, lerp = function (a, b, t) { return a + (b - a) * t; };
     var ease = function (t) { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }, TAU = Math.PI * 2;
     var play = Sounds.play;
-    function store(k, v) { try { if (v === undefined) return localStorage.getItem('horselegant-' + k); localStorage.setItem('horselegant-' + k, v); } catch (e) {} return null; }
 
     // ------------------------------------------------------------- the horse
-    var horse = { name: store('name') || '', coat: store('coat') || 'chestnut' };
-    if (!Horse.coats[horse.coat]) horse.coat = 'chestnut';
+    // Every visit opens with the horse of the logo. The one a visitor puts in stays until the page is closed.
+    var horse = { name: '', coat: 'chestnut' };
     var nameOf = function () { return horse.name || 'Biscuit'; };
     function showName() { $$('[data-name]').forEach(function (e) { e.textContent = nameOf(); }); }
     var COATS = [['chestnut', 'Chestnut', '#c6702e', '#70341a'], ['bay', 'Bay', '#8e4a26', '#2c2020'], ['black', 'Black', '#45454f', '#1e1e26'], ['grey', 'Grey', '#dfe1e5', '#8d929d'], ['palomino', 'Palomino', '#e8b260', '#fbecca']];
@@ -71,7 +70,7 @@
     var tour = $('.tour'), stage = $('.stage'), hold = $('.hold'), phone = $('.phone'), caps = $('.caps'), heroCopy = $('.hero .copy'), yard = $('.yard'), hills = $$('.hills'), footer = $('footer');
     var stops = $$('.cap-of'), dots = $$('.dots button'), marks = [], spot = 0, here = 0, at = {};
     var W = { ground: 0, run: 0, base: 0 };
-    var H = { x: 0, y: 0, h: 0, turn: 0, nod: 0, blink: 0, nextBlink: 2, chew: 0, hop: 0, ears: 0, sleep: 0, bow: 0, air: 0, paw: 0, left: 0, v: 0, soft: 0, glance: 0, gone: false, enter: 0, hand: [280, 300, 0, 0] };
+    var H = { x: 0, y: 0, h: 0, turn: 0, nod: 0, blink: 0, nextBlink: 2, chew: 0, hop: 0, ears: 0, sleep: 0, bow: 0, air: 0, paw: 1, born: 0, left: 0, v: 0, soft: 0, glance: 0, gone: false, enter: 0, hand: [280, 300, 0, 0] };
     var me = new Horse.Mover(), baby = { on: false, left: 0, v: 0 }, bits = [], tufts = [], pointer = null;
 
     function rnd(n) { var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
@@ -217,14 +216,15 @@
 
         // on a small screen the last page needs room under him for the links, and the browser's own bars may cover a strip below
         var bars = small && id === 'get' ? Math.max(0, VH - window.innerHeight) : 0;
-        W.ground = lerp(W.ground, small && id === 'get' ? Math.max(W.base, footer.offsetHeight + VH * 0.08) + bars : W.base, k); W.plain = lerp(W.plain || 0, small && H.gone && id !== 'get' ? 1 : 0, k); yard.style.opacity = 1 - W.plain; // no barn and no fence behind words var span = VW + W.yardW + 120, yx = ((W.yardX - W.run * 0.66 + W.yardW + 60) % span + span) % span - W.yardW - 60; yard.style.transform = 'translate(' + (yx - W.yardX) + 'px,' + (W.base - W.ground) + 'px)'; // what is far away goes by more slowly
+        W.ground = lerp(W.ground, small && id === 'get' ? Math.max(W.base, footer.offsetHeight + VH * 0.08) + bars : W.base, k); W.plain = lerp(W.plain || 0, small && H.gone && id !== 'get' ? 1 : 0, k); yard.style.opacity = 1 - W.plain; // no barn and no fence behind words
+        var span = VW + W.yardW + 120, yx = ((W.yardX - W.run * 0.66 + W.yardW + 60) % span + span) % span - W.yardW - 60; yard.style.transform = 'translate(' + (yx - W.yardX) + 'px,' + (W.base - W.ground) + 'px)'; // what is far away goes by more slowly
         hills.forEach(function (e, i) { var wide = VW * 1.08; e.style.transform = 'translateX(' + -((W.run * (i ? 0.26 : 0.1)) % wide + wide) % wide + 'px)'; });
         // where he stands: next to the phone, later beside the page
         var inTour = here <= stops.length, ground = VH - (small && id === 'get' ? Math.min(W.ground * 0.8, footer.offsetHeight + 4 + bars) : small ? VH - SH + Math.max(38, SH * 0.058) : W.ground * 0.4), hh, hx;
         if (small) { // his side of the meadow is what the phone leaves free
             var free = H.box[0] + H.box[1] * (1 - size) - 8; hh = inTour ? Math.min(free * 1.56, lerp(clamp(ground - W.shop - (VW < 600 ? 72 : 96), 110, SH * 0.42), SH * 0.36, clamp(spot, 0, 1))) : id === 'get' ? Math.min(VH * 0.27, W.room) : H.h; hx = inTour ? free * 0.5 - hh * 0.035 : id === 'get' ? VW * 0.5 : VW + hh;
         } else { hh = Math.min(VH * (here ? 0.5 : 0.54), VW * 0.3, (H.box[0] - 60) * 0.62); hx = inTour ? Math.min(VW * 0.475, H.box[0] - hh * 0.4 - 24) : lerp(Math.max(hh * 0.4, VW * 0.17), VW * 0.6, clamp(spot - marks.length + 2, 0, 1)); if (!inTour) hh = Math.min(VH * 0.52, VW * 0.27); if (VH < 500 && inTour) { hh = Math.min(hh, VH * (VW < 800 ? 0.38 : 0.44)); hx = H.box[0] - hh * 0.42; } }
-        if (!H.h) { H.h = hh; H.x = hx; lastSpot = spot; } var wasX = H.x;
+        if (!H.h) { H.h = hh; H.x = hx; lastSpot = spot; H.born = time; } var wasX = H.x;
         H.h = lerp(H.h, hh, k * 1.2); H.x = lerp(H.x, hx, k * 1.2); H.y = ground;
         // after the demo he walks off to the right, and is back when somebody returns to it
         if (small && !H.gone && !inTour && H.x > VW + hh * 0.6) H.gone = true;
@@ -252,7 +252,7 @@
 
         if (!calm) { me.go(dt, step, H.left); if (!me.fast) me.touch.forEach(function (n) { Sounds.step(clamp((H.x / VW) * 2 - 1, -1, 1) * 0.5); }); }
         Sounds.scene(t);
-        var still = !me.moving(), scrape = !calm && !small && here === 0 && still && H.soft < 0.1 && time % 13 > 10.4, give = H.soft > 0.3 && H.hand[1] > 640 && H.sleep < 0.3 && still; H.paw = clamp(H.paw + (scrape || give ? dt / 0.34 : -dt / 0.3), 0, 1); // now and then he paws the ground, and he gives a hoof when his legs are stroked
+        var still = !me.moving(), scrape = !calm && !small && here === 0 && still && H.soft < 0.1 && time % 13 > 10.4, logo = here === 0 && still && H.soft < 0.1 && (calm || time - H.born < 3.6 || small && time % 13 > 9), give = H.soft > 0.3 && H.hand[1] > 640 && H.sleep < 0.3 && still; H.paw = clamp(H.paw + (scrape || give || logo ? dt / 0.34 : -dt / 0.3), 0, 1); // he opens in the pose of the logo, now and then he paws the ground, and he gives a hoof when his legs are stroked
         var hop = Math.sin(H.hop * Math.PI) * 0.1, tw = Math.max(0, Math.sin(time * 0.9 + 2) - 0.93) * 14, own = 1 - ease(me.fast), p = Horse.lift(Horse.hop(me.pose(), hop * Horse.h), ease(H.paw), scrape ? Math.sin(time * 6.5) : 0);
         p.turn += H.turn * own; p.nod += H.nod * own; p.tilt = lean * 7 + H.turn * 2 * own + Math.sin(H.ears * 9) * H.ears * 5; p.bow += H.bow; p.blink = H.blink; p.hand = H.soft > 0.01 ? H.hand : null; p.brow = H.soft;
         p.breath = calm ? 0 : Math.sin(H.air) * (1 + H.sleep * 0.8); p.chew = H.chew > 0 ? Math.sin(time * 15) * 0.9 : 0;
@@ -340,8 +340,8 @@
     // ------------------------------------------------------------- the app talks back
     Phone.start(phone, {
         calm: calm, coats: COATS, portrait: portrait, sound: play, now: function () { return horse.coat; }, typed: function () { return horse.name; },
-        name: function (n) { horse.name = n.slice(0, 14); store('name', horse.name); showName(); H.ears = 1; H.glance = 1; },
-        coat: function (c) { horse.coat = c; store('coat', c); H.hop = 1; ready(500); say(pick(['How do I look?', 'Suits me.', 'Freshly brushed.'])); },
+        name: function (n) { horse.name = n.slice(0, 14); showName(); H.ears = 1; H.glance = 1; },
+        coat: function (c) { horse.coat = c; H.hop = 1; ready(500); say(pick(['How do I look?', 'Suits me.', 'Freshly brushed.'])); },
         on: function (what, more) {
             H.glance = 1.2;
             if (what === 'horse') { H.hop = 1; H.happy = 1.2; hearts(6); play('snort'); say(pick(['That\'s me.', 'Yes? You called?', nameOf() + '. I like it.'])); }
@@ -371,6 +371,6 @@
     stops[0].classList.add('on'); measure(); caps.classList.add('off'); arrive.shown = 'home';
     var before = VW; addEventListener('resize', function () { if (root.clientWidth !== before || Math.abs(world.clientHeight - VH) > 1) { before = root.clientWidth; measure(); } }); addEventListener('load', measure); if (document.fonts) document.fonts.ready.then(measure);
     ready(1400);
-    showName(); setTimeout(function () { if (here === 0) say(horse.name ? 'You\'re back!' : 'Hello. Did you bring carrots?', 3400); }, 1100);
+    showName(); setTimeout(function () { if (here === 0) say('Hello. Did you bring carrots?', 3400); }, 1100);
     requestAnimationFrame(frame);
 })();
