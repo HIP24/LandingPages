@@ -66,6 +66,7 @@
 
     // ------------------------------------------------------------- the stage
     var cv = $('.actors'), g = cv.getContext('2d'), stars = $('.stars'), VW, VH, SH, D, small;
+    var edge = $$('.edge'), tint = $('meta[name=theme-color]');
     var sky = $('.sky'), sun = $('.sun'), moon = $('.moon'), world = $('.world'), clouds = $('.clouds'), pet = $('.pet'), bubble = $('.thought');
     var tour = $('.tour'), stage = $('.stage'), hold = $('.hold'), phone = $('.phone'), caps = $('.caps'), heroCopy = $('.hero .copy'), yard = $('.yard'), hills = $$('.hills'), footer = $('footer');
     var stops = $$('.cap-of'), dots = $$('.dots button'), marks = [], spot = 0, here = 0, at = {};
@@ -111,7 +112,16 @@
 
     // The clouds' lit side and shaded side through the day.
     var CLOUD = [[6.5, [255, 243, 224], [250, 214, 172]], [8.5, [255, 255, 255], [220, 236, 247]], [15, [255, 255, 255], [212, 231, 246]], [18, [255, 230, 196], [243, 183, 128]], [19.5, [176, 132, 172], [134, 98, 152]], [20.5, [86, 82, 140], [66, 62, 116]], [22, [42, 54, 104], [31, 41, 86]]];
+    // The browser's own bars take the colour of the sky above and of the grass below. A few times a second is enough, and the page's background only at rest.
+    function rim(L) {
+        var up = css(L[0]); if (up === edge.now) return; edge.now = up; edge.light = L; if (edge.wait) return;
+        edge.wait = setTimeout(function () {
+            var l = edge.light, seen = clamp((window.innerHeight - VH + W.ground) / W.ground, 0, 1); edge.wait = 0; tint.content = edge[0].style.backgroundColor = css(l[0]); edge[1].style.backgroundColor = css(mix(l[4], l[5], seen)); edge[2].hidden = !edge[2].hidden;
+            clearTimeout(edge.rest); edge.rest = setTimeout(function () { root.style.backgroundColor = edge.now; }, 400);
+        }, 120);
+    }
     function paintSky(L, t) {
+        rim(L);
         sky.style.background = 'linear-gradient(' + css(L[0]) + ',' + css(L[1]) + ' 82%)';
         world.style.setProperty('--far', css(L[2])); world.style.setProperty('--mid', css(L[3]));
         var u = (t - 5.2) / 14.2, night = ease((t - 19) / 2.2);
